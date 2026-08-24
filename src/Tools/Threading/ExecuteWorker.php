@@ -43,7 +43,10 @@ class ExecuteWorker extends BaseWorker
             $script = '$callback = function(Colibri\Utils\Logs\Logger $logger) {'."\n".$script."\n".' $logger->info("--complete--"); };';
             eval($script);
 
-            /** @var \Closure $callback */
+            /** 
+             * @var \Closure $callback
+             * @ignore
+             */
             $callback($this->_log);
 
         }
