@@ -360,6 +360,58 @@ tools-themes-vars-grid-value:
   tr: Değer
   zh: 值
   fa: مقدار
+tools-themes-vars-grid-group:
+  ru: Группа
+  en: Group
+  hy: Խումբ
+  it: Gruppo
+  es: Grupo
+  kk: Топ
+  uz: Guruh
+  cz: Skupina
+  de: Gruppe
+  tr: Grup
+  zh: 分组
+  fa: گروه
+tools-themes-vars-grid-type:
+  ru: Тип
+  en: Type
+  hy: Տեսակ
+  it: Tipo
+  es: Tipo
+  kk: Түрі
+  uz: Tur
+  cz: Typ
+  de: Typ
+  tr: Tür
+  zh: 类型
+  fa: نوع
+tools-themes-vars-grid-light:
+  ru: Светлая тема
+  en: Light theme
+  hy: Բաց թեմա
+  it: Tema chiaro
+  es: Tema claro
+  kk: Ашық тақырып
+  uz: Yorug' tema
+  cz: Světlé téma
+  de: Helles Theme
+  tr: Açık tema
+  zh: 亮色主题
+  fa: قالب روشن
+tools-themes-vars-grid-dark:
+  ru: Тёмная тема
+  en: Dark theme
+  hy: Մուգ թեմա
+  it: Tema scuro
+  es: Tema oscuro
+  kk: Қараңғы тақырып
+  uz: Qorong'i tema
+  cz: Tmavé téma
+  de: Dunkles Theme
+  tr: Koyu tema
+  zh: 暗色主题
+  fa: قالب تاریک
 tools-themes-vars-buttons-adddata:
   ru: Добавить
   en: Add

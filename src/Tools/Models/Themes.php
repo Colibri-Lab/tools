@@ -132,7 +132,15 @@ class Themes extends BaseModelDataTable
         if ($useCookie) {
             $selectedTheme = App::$request->cookie->{'theme'} ?? $selectedTheme;
         }
-        $table = self::LoadByFilter(1, 1, '{domain}=[[domain:string]]' . (!$selectedTheme ? ' and {current}=1' : ' and {name}=\'' . $selectedTheme . '\''), null, ['domain' => $domain], false);
+        $filter = '{domain}=[[domain:string]]';
+        $params = ['domain' => $domain];
+        if ($selectedTheme) {
+            $filter .= ' and {name}=[[name:string]]';
+            $params['name'] = $selectedTheme;
+        } else {
+            $filter .= ' and {current}=1';
+        }
+        $table = self::LoadByFilter(1, 1, $filter, null, $params, false);
         return $table && $table->Count() > 0 ? $table->First() : null;
     }
 
@@ -174,15 +182,42 @@ class Themes extends BaseModelDataTable
     }
 
     /**
-     * Data migration for the themes storage, can be used to update or transform data as needed
+     * Migrates legacy theme variables and adds newly registered defaults.
+     *
      * @param Logger|null $logger Logger for logging
-     * @return bool
+     * @return bool Whether all themes were migrated successfully.
      * @public
      * @static
      */
     public static function DataMigrate(? Logger $logger = null): bool
     {
-        // миграция данных
+        $themes = self::LoadAll();
+        if ($themes === null) {
+            $logger?->error('Unable to load themes for theme variable migration.');
+            return false;
+        }
+
+        foreach ($themes as $theme) {
+            $changed = $theme->MigrateLegacyVars();
+            $added = $theme->AddMissingVars();
+            if (!$changed && $added === 0) {
+                continue;
+            }
+
+            $result = $theme->Save(true);
+            if ($result !== true) {
+                $error = is_object($result) && isset($result->error)
+                    ? (string) $result->error
+                    : 'Save returned an unsuccessful result.';
+                $logger?->error(sprintf(
+                    'Unable to migrate variables for theme "%s": %s',
+                    $theme->name,
+                    $error
+                ));
+                return false;
+            }
+        }
+
         return true;
     }
 

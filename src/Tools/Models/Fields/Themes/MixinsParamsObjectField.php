@@ -14,7 +14,7 @@ use Colibri\Data\Storages\Fields\ObjectField;
  * @extends ObjectField
  * 
  * region Properties:
- * @property string|null $name Name of the parameter
+ * @property string|null $name Название параметра
  * endregion Properties;
  */
 class MixinsParamsObjectField extends ObjectField

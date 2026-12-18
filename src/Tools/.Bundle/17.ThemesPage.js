@@ -17,16 +17,16 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
         this.AddClass('app-themes-page-component');
 
         this._domainsAndThemes = this.Children('split/themes-pane/themes');
-        this._varsGrid = this.Children('split/vars-pane/vars/vars');
-        this._mixinsGrid = this.Children('split/vars-pane/mixins/mixins');
+        this._varsGrid = this.Children('split/content-pane/vars-pane/vars/vars');
+        this._mixinsGrid = this.Children('split/content-pane/vars-pane/mixins/mixins');
 
-        this._addVarButton = this.Children('split/vars-pane/vars/buttons-pane/add-data');
-        this._editVarButton = this.Children('split/vars-pane/vars/buttons-pane/edit-data');
-        this._deleteVarButton = this.Children('split/vars-pane/vars/buttons-pane/delete-data');
+        this._addVarButton = this.Children('split/content-pane/vars-pane/vars/buttons-pane/add-data');
+        this._editVarButton = this.Children('split/content-pane/vars-pane/vars/buttons-pane/edit-data');
+        this._deleteVarButton = this.Children('split/content-pane/vars-pane/vars/buttons-pane/delete-data');
 
-        this._addMixinButton = this.Children('split/vars-pane/mixins/buttons-pane/add-data');
-        this._editMixinButton = this.Children('split/vars-pane/mixins/buttons-pane/edit-data');
-        this._deleteMixinButton = this.Children('split/vars-pane/mixins/buttons-pane/delete-data');
+        this._addMixinButton = this.Children('split/content-pane/vars-pane/mixins/buttons-pane/add-data');
+        this._editMixinButton = this.Children('split/content-pane/vars-pane/mixins/buttons-pane/edit-data');
+        this._deleteMixinButton = this.Children('split/content-pane/vars-pane/mixins/buttons-pane/delete-data');
 
         this._domainsAndThemes.AddHandler('ContextMenuIconClicked', (event, args) => this.__renderThemesContextMenu(event, args))
         this._domainsAndThemes.AddHandler('ContextMenuItemClicked', this.__clickOnThemesContextMenu, false, this);
@@ -325,33 +325,14 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
 
     /**
      * @param {*} fields
-     * @param {*} value
      * @private
      * @ignore
      */
-    _getValueField(fields, value) {
-        fields.fields.value.params.readonly = false;
-        if (value === 'color') {
-            fields.fields.value.component = 'Color';
-        }
-        else if (value === 'border') {
-            fields.fields.value.component = 'Text';
-        }
-        else if (value === 'font-family') {
-            fields.fields.value.component = 'FontFamily';
-            fields.fields.value.params.readonly = true;
-        }
-        else if (value === 'size') {
-            fields.fields.value.component = 'Text';
-        }
-        else if (value === 'image') {
-            fields.fields.value.component = 'App.Modules.Manage.UI.File';
-        }
-        else if (value === 'shadow') {
-            fields.fields.value.component = 'Text';
-        }
-
-        fields.fields.value.params.enabled = true;
+    _getValueField(fields) {
+        fields.fields.light.component = 'Colibri.UI.Forms.TextArea';
+        fields.fields.dark.component = 'Colibri.UI.Forms.TextArea';
+        fields.fields.light.params.enabled = true;
+        fields.fields.dark.params.enabled = true;
         return fields;
     }
 
@@ -364,9 +345,11 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
     __addVarButtonClicked(event, args) {
         const theme = this._domainsAndThemes.selected?.tag?.data;
         Manage.Store.AsyncQuery('manage.storages(name=themes,module=tools)').then(storage => {
-            let fields = storage.fields.vars;
+            let fields = Object.cloneRecursive(storage.fields.vars);
+            delete fields.fields.value;
             fields.fields.name.params.enabled = true;
-            fields.fields.value.params.enabled = false;
+            fields.fields.light.params.enabled = false;
+            fields.fields.dark.params.enabled = false;
             Manage.FormWindow.Show('#{tools-themes-windowtitle-addvartitle}', 450, fields, {}, '', {
                 type: {
                     event: 'Changed',
@@ -376,7 +359,7 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
                         const typeComponent = args?.component;
                         const value = typeComponent?.value;
                         if (value) {
-                            fields = this._getValueField(fields, value);
+                            fields = this._getValueField(fields);
                             Manage.FormWindow.ReCreateForm(fields.fields, values);
                         }
 
@@ -407,11 +390,13 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
         const theme = this._domainsAndThemes.selected?.tag?.data;
 
         Manage.Store.AsyncQuery('manage.storages(name=themes,module=tools)').then(storage => {
-            let fields = storage.fields.vars;
+            let fields = Object.cloneRecursive(storage.fields.vars);
+            delete fields.fields.value;
             const values = selected.value;
             fields.fields.name.params.enabled = false;
-            fields.fields.value.params.enabled = false;
-            fields = this._getValueField(fields, values['type']);
+            fields.fields.light.params.enabled = false;
+            fields.fields.dark.params.enabled = false;
+            fields = this._getValueField(fields);
             Manage.FormWindow.Show('#{tools-themes-windowtitle-editvartitle}', 450, fields, values, '', {
                 type: {
                     event: 'Changed',
@@ -421,7 +406,7 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
                         const typeComponent = args?.component;
                         const value = typeComponent?.value;
                         if (value) {
-                            fields = this._getValueField(fields, value);
+                            fields = this._getValueField(fields);
                             Colibri.Common.Delay(500).then(() => {
                                 Manage.FormWindow.ReCreateForm(fields.fields, values);
                             });

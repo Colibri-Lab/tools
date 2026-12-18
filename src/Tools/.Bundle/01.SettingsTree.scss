@@ -1,24 +1,12 @@
 .app-settings-tree-component {
     .app-modules-tools-settingstree-root-node {
         .icon {
-            svg {
-                path, rect, circle, ellipse, line, polyline, polygon {
-                    &[fill="black"] {
-                        fill: #daa700;
-                    }
-                }
-            }
+            @include icon-tint(var(--tree-icon-folder));
         }
     }
     .app-modules-tools-settingstree-setting-node {
         .icon {
-            svg {
-                path, rect, circle, ellipse, line, polyline, polygon {
-                    &[fill="black"] {
-                        fill: #000000;
-                    }
-                }
-            }
+            @include icon-tint(var(--tree-icon-color));
         }
     }
 }

@@ -114,8 +114,15 @@ class ThemesController extends WebController
             $theme->domain = $post->{'domain'};
             $theme->desc = $post->{'desc'};
             $theme->current = $post->{'current'};
-            $theme->vars = $post->{'vars'};
-            $theme->mixins = $post->{'mixins'};
+            if ($post->Exists('vars')) {
+                $theme->vars = $post->{'vars'};
+            }
+            if ($post->Exists('mixins')) {
+                $theme->mixins = $post->{'mixins'};
+            }
+            if (!$id) {
+                $theme->AddMissingVars();
+            }
 
             if (($res = $theme->Save(true)) !== true) {
                 throw new InvalidArgumentException($res->error, 400);
@@ -273,6 +280,9 @@ class ThemesController extends WebController
         }
 
         $varObject->value = isset($varObject->value['value']) ? $varObject->value['value'] : $varObject->value;
+        $varObject->group = $varObject->group ?? 'custom';
+        $varObject->light = $varObject->light ?? $varObject->value ?? '';
+        $varObject->dark = $varObject->dark ?? $varObject->light;
 
         $found = false;
         foreach ($theme->vars as $index => $var) {

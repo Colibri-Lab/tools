@@ -15,9 +15,9 @@ use Colibri\Data\Storages\Fields\ArrayField;
  * @extends ObjectField
  * 
  * region Properties:
- * @property string|null $name Name
- * @property MixinsParamsArrayField|null $params Parameters
- * @property string|null $value Body
+ * @property string|null $name Наименование
+ * @property MixinsParamsArrayField|null $params Параметры
+ * @property string|null $value Тело
  * endregion Properties;
  */
 class MixinsObjectField extends ObjectField

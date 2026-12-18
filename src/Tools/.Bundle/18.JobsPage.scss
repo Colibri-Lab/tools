@@ -11,11 +11,6 @@
         .app-component-split-right {
             
         }
-        .app-component-split-handler {
-            flex: 0 0 7px;
-            height: 7px;
-            background: #f1f1f1;
-        }
     }
 
     [data-object-name="split-hr"] {
@@ -27,12 +22,6 @@
         }
         .app-component-split-right {
             
-        }
-        .app-component-split-handler {
-            flex: 0 0 7px;
-            width: 7px;
-            height: 100%;
-            background: #f1f1f1;
         }
 
     }
