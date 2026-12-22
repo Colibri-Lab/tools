@@ -16,13 +16,36 @@ App.Modules.Tools.SettingsTree = class extends Colibri.UI.Tree {
         super(name, container);
         this.AddClass('app-settings-tree-component');
 
+        this.expandOnClick = true;
         this.hasSearchBox = true;
         this.searchFilterCallback = (node, term) => {
-            return node.text.toLowerCase().indexOf(term.toLowerCase()) !== -1;
+            const text = node.tag?.name ?? (node.name.indexOf('group-') === 0 ? node.name.substring(6) : '');
+            return text.toLowerCase().indexOf(term.toLowerCase()) !== -1;
         };
         
     }
  
+
+    /**
+     * Name of the tree node that groups settings without a module prefix
+     * @const {String}
+     */
+    static GeneralGroup = 'general';
+
+    /**
+     * Splits a setting name into its module prefix and the rest of the name
+     * @public
+     * @static
+     * @param {string} name - The full setting name
+     * @returns {{key: string, separator: string, title: string}} - The group key, separator and short title
+     */
+    static SplitName(name) {
+        const match = (name || '').match(/^([^-.]+)([-.])(.+)$/);
+        if(!match) {
+            return {key: App.Modules.Tools.SettingsTree.GeneralGroup, separator: '', title: name || ''};
+        }
+        return {key: match[1], separator: match[2], title: match[3]};
+    }
 
     /**
      * Render bounded to component data
@@ -56,37 +79,82 @@ App.Modules.Tools.SettingsTree = class extends Colibri.UI.Tree {
         rootNode.tag = null;
         rootNode.Expand();
 
-        Manage.Store.AsyncQuery('manage.storages(name=settings,module=tools)').then((settings) => {
+        const general = App.Modules.Tools.SettingsTree.GeneralGroup;
+        const groups = {};
+        data.forEach((setting) => {
+            const parts = App.Modules.Tools.SettingsTree.SplitName(setting.name);
+            if(!groups[parts.key]) {
+                groups[parts.key] = [];
+            }
+            groups[parts.key].push({setting: setting, title: parts.title});
+        });
 
-            let found = [];
-            data.forEach((setting) => {
-    
-                let newNode = this.FindNode(setting.name);
-                if(!newNode) {
-                    newNode = rootNode.nodes.Add(setting.name);
+        const keys = Object.keys(groups).sort((a, b) => {
+            if(a === general) {
+                return -1;
+            }
+            if(b === general) {
+                return 1;
+            }
+            return a.localeCompare(b);
+        });
+
+        const found = [];
+        keys.forEach((key, groupIndex) => {
+            const groupNode = this._ensureGroupNode(rootNode, key, groups[key].length, groupIndex);
+            found.push(groupNode.name);
+
+            groups[key].sort((a, b) => a.title.localeCompare(b.title));
+            groups[key].forEach((item, index) => {
+                const setting = item.setting;
+                const nodeName = 'setting-' + setting.id;
+
+                let newNode = this.FindNode(nodeName);
+                if(newNode && newNode.parentNode !== groupNode) {
+                    newNode.Dispose();
+                    newNode = null;
                 }
-                newNode.text = setting.name;
+                if(!newNode) {
+                    newNode = groupNode.nodes.Add(nodeName, index);
+                }
+                newNode.text = item.title;
                 newNode.isLeaf = true;
-
-                // const type = Array.find(settings.fields.type.values, 'value', setting.type.value);
-                // const icon = eval(type.icon);
-
                 newNode.icon = Tools.TypeIcon(setting.type.value);
                 newNode.tag = setting;
                 newNode.editable = true;
                 newNode.AddClass('app-modules-tools-settingstree-setting-node');
 
-                found.push(setting.name);
-    
-                return true;
-    
+                found.push(nodeName);
             });
-
-            this._removeUnexistent(found);
-
-
         });
 
+        this._removeUnexistent(found);
+
+    }
+
+    /**
+     * Finds or creates the folder node of a settings group
+     * @private
+     * @param {Colibri.UI.TreeNode} rootNode - The root node of the tree
+     * @param {string} key - The group key (module prefix)
+     * @param {number} count - The number of settings in the group
+     * @param {number} index - The position of the group under the root node
+     * @returns {Colibri.UI.TreeNode} - The group node
+     * @ignore
+     */
+    _ensureGroupNode(rootNode, key, count, index) {
+        const nodeName = 'group-' + key;
+        let groupNode = this.FindNode(nodeName);
+        if(!groupNode) {
+            groupNode = rootNode.nodes.Add(nodeName, index);
+        }
+        const title = key === App.Modules.Tools.SettingsTree.GeneralGroup ? '#{tools-settings-tree-general}' : key;
+        groupNode.text = title + '<span class="app-modules-tools-settingstree-group-count">' + count + '</span>';
+        groupNode.isLeaf = false;
+        groupNode.icon = App.Modules.Tools.Icons.FolderIcon;
+        groupNode.tag = null;
+        groupNode.AddClass('app-modules-tools-settingstree-group-node');
+        return groupNode;
     }
 
     /**
@@ -96,14 +164,43 @@ App.Modules.Tools.SettingsTree = class extends Colibri.UI.Tree {
      * @ignore
      */
     _removeUnexistent(found) {
-        this.allNodes.forEach((node) => {
-            if(node.tag === null) {
+        Array.from(this.allNodes).forEach((node) => {
+            if(node.name === 'root' || node.tag?.new) {
                 return true;
             }
-            if(found.indexOf(node.tag.name) === -1) {
+            if(found.indexOf(node.name) === -1) {
                 node.Dispose();
             }
         });
+    }
+
+    /**
+     * Returns the module prefix of a group node, or null when the node is not a module group
+     * @public
+     * @param {Colibri.UI.TreeNode} node - The tree node
+     * @returns {string|null} - The group key
+     */
+    GroupKey(node) {
+        if(!node || !node.name || node.name.indexOf('group-') !== 0) {
+            return null;
+        }
+        const key = node.name.substring(6);
+        return key === App.Modules.Tools.SettingsTree.GeneralGroup ? null : key;
+    }
+
+    /**
+     * Builds the full setting name from a short name edited inside a group
+     * @public
+     * @param {Colibri.UI.TreeNode} node - The edited setting node
+     * @param {string} value - The edited short name
+     * @returns {string} - The full setting name including the module prefix
+     */
+    ComposeName(node, value) {
+        const parts = App.Modules.Tools.SettingsTree.SplitName(node.tag?.name);
+        if(parts.key === App.Modules.Tools.SettingsTree.GeneralGroup) {
+            return value;
+        }
+        return parts.key + parts.separator + value;
     }
 
     /**
@@ -111,12 +208,14 @@ App.Modules.Tools.SettingsTree = class extends Colibri.UI.Tree {
      * @param {string} title - The title of the new node
      * @param {object} type - The type object containing icon information
      * @param {object} tag - The tag data to associate with the new node
+     * @param {Colibri.UI.TreeNode|null} parentNode - The node to add the new node to, the root node by default
      * @returns {Colibri.UI.TreeNode} - The newly added tree node
      * @public
      */
-    AddNew(title, type, tag) {
-        const rootNode = this.FindNode('root');
-        const node = rootNode.nodes.Add('new');
+    AddNew(title, type, tag, parentNode = null) {
+        const parent = parentNode ?? this.FindNode('root');
+        parent.Expand();
+        const node = parent.nodes.Add('new', 0);
         node.text = title;
         node.isLeaf = true;
         node.icon = eval(type.icon);

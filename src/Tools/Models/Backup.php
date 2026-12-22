@@ -2,15 +2,15 @@
 
 namespace App\Modules\Tools\Models;
 
-use Colibri\Data\SqlClient\QueryInfo;
 use Colibri\Data\Storages\Models\DataRow as BaseModelDataRow;
-use App\Modules\Security\Module as SecurityModule;
+use App\Modules\Tools\Queue\BackupJob;
+use App\Modules\Tools\Utils\Snapshots;
+use Colibri\Queue\Manager;
+use Colibri\Utils\ExtendedObject;
 use Colibri\Utils\Logs\Logger;
-use Colibri\App;
-use Colibri\IO\FileSystem\File;
-use Colibri\IO\FileSystem\Directory;
 # region Uses:
 use App\Modules\Tools\Models\Fields\Backups\CronObjectField;
+use App\Modules\Tools\Models\Fields\Backups\StatusEnum;
 use Colibri\Data\Storages\Fields\DateTimeField;
 use Colibri\Data\Storages\Fields\ObjectField;
 use Colibri\Data\Storages\Fields\ValueField;
@@ -23,15 +23,15 @@ use Colibri\Data\Storages\Fields\ValueField;
  * 
  * region Properties:
  * @property int $id ID of the row
- * @property DateTimeField $datecreated Date of creation of the row
- * @property DateTimeField $datemodified Date of last modification of the row
- * @property ValueField|string|null $status Status
- * @property bool|null $running Running
- * @property string|null $name Name
- * @property CronObjectField|null $cron CRON entry
- * @property string|null $file File name template
+ * @property DateTimeField $datecreated Creation date of the row
+ * @property DateTimeField $datemodified Last modification date of the row
+ * @property DateTimeField $datedeleted Deletion date of the row (if soft delete is enabled)
+ * @property StatusEnum|string|null $status Статус
+ * @property bool|null $running Запущено
+ * @property string|null $name Наименование
+ * @property CronObjectField|null $cron Запись в CRON
+ * @property string|null $file Шаблон названия файла
  * endregion Properties;
- * @property-read string $controller вызов контроллера
  */
 class Backup extends BaseModelDataRow
 {
@@ -57,7 +57,7 @@ class Backup extends BaseModelDataRow
 			'datecreated' => ['type' => 'string', 'format' => 'db-date-time'],
 			'datemodified' => ['type' => 'string', 'format' => 'db-date-time'],
 			# region SchemaProperties:
-			'status' => [  'oneOf' => [ [ 'type' => 'null' ], ['type' => 'string', 'enum' => ['paused', 'started']] ] ],
+			'status' => [ 'oneOf' => [ [ 'type' => 'null' ], StatusEnum::JsonSchema ] ], 
 			'running' => [ 'oneOf' => [ [ 'type' => 'null'], ['type' => ['boolean','number'], 'enum' => [true, false, 0, 1],] ] ],
 			'name' => [ 'oneOf' => [ [ 'type' => 'null'], ['type' => 'string', 'maxLength' => 255, ] ] ],
 			'cron' => [  'oneOf' => [ CronObjectField::JsonSchema, [ 'type' => 'null'] ] ],
@@ -68,135 +68,96 @@ class Backup extends BaseModelDataRow
 
 	# region Consts:
 	/** 
-	 * Paused 
-	 * @const
-	 * @public
-	 */
+     * Остановлено
+     * @const string
+     * @public
+     */
 	public const StatusPaused = 'paused';
 	/** 
-	 * Started 
-	 * @const
-	 * @public
-	 */
+     * Включено
+     * @const string
+     * @public
+     */
 	public const StatusStarted = 'started';
 	# endregion Consts;
 
 
 	/**
-	 * Returns the controller call for the backup
+	 * Creates a snapshot archive using this schedule's file name template
 	 * @public
-	 * @return string
+	 * @param Logger $logger Logger for progress messages
+	 * @return string Archive file name
 	 */
-	public function getPropertyController(): string
+	public function Run(Logger $logger): string
 	{
-		$currentUser = SecurityModule::Instance()->current;
-		$userGUID = $currentUser ? md5($currentUser->id) : null;
-		return '/usr/bin/sh ' . App::$appRoot . 'bin/tools-backup.sh ' . $this->id . ' ' . $userGUID;
+		return Snapshots::Create($logger, $this->file);
 	}
 
 	/**
-	 * Executes the backup job
+	 * Recreates the queued scheduled job of this schedule according to its status and cron entry
 	 * @public
-	 * @param Logger $logger Logger for logging
+	 * @return string|null Date of the next run or null when the schedule is not active
+	 */
+	public function Schedule(): ?string
+	{
+		$this->Unschedule();
+
+		if ($this->status?->value !== self::StatusStarted) {
+			return null;
+		}
+
+		$next = Snapshots::NextRun($this->cron);
+		if (!$next) {
+			return null;
+		}
+
+		$date = $next->format('Y-m-d H:i:s');
+		BackupJob::Enqueue($this, null, null, $date);
+		return $date;
+	}
+
+	/**
+	 * Removes queued scheduled jobs of this schedule
+	 * @public
 	 * @return void
 	 */
-	public function Run(Logger $logger): void
+	public function Unschedule(): void
 	{
-		$dt = new DateTimeField('now');
-		$runtimePath = App::$appRoot . App::$config->Query('runtime', 'runtime/')->GetValue() . 'backups/';
-		$fileName = $this->file;
-		$fileName = str_replace('[[date]]', $dt->format('yyyy-MM-dd-HH-mm-ss'), $fileName);
-
-		if (Directory::Exists($runtimePath . $fileName . '/')) {
-			Directory::Delete($runtimePath . $fileName . '/');
+		if (!$this->id) {
+			return;
 		}
-		Directory::Create($runtimePath . $fileName . '/', true);
-
-		$logger->debug('Starting backup ...');
-
-		if (method_exists(App::Instance(), 'Backup')) {
-			App::Instance()->Backup($logger, $runtimePath . $fileName . '/');
+		$jobs = Manager::Instance()->FindJobInQueue(
+			BackupJob::Queue,
+			BackupJob::class,
+			ExtendedObject::class,
+			['backup' => (int) $this->id, 'scheduled' => true]
+		) ?? [];
+		foreach ($jobs as $job) {
+			$job->Delete();
 		}
-		foreach (App::$moduleManager->list as $module) {
-			$logger->debug('Backuping module ' . $module->name);
-			if (method_exists($module, 'Backup')) {
-				$module->Backup($logger, $runtimePath . $fileName . '/');
-			}
-		}
-
-		shell_exec('cd ' . $runtimePath . ' && tar -cf ' . $fileName . '.tar ' . $fileName . '/ && gzip ' . $fileName . '.tar');
-		Directory::Delete($runtimePath . $fileName);
-
-		$logger->debug('Backup complete');
-
 	}
 
 	/**
-	 * Saves the backup job and updates the cron file accordingly
+	 * Returns the date of the next queued scheduled run
 	 * @public
-	 * @param bool $performValidationBeforeSave Whether to perform validation before saving
-	 * @return bool|QueryInfo
+	 * @return string|null
 	 */
-	public function Save(bool $performValidationBeforeSave = false): bool|QueryInfo
+	public function NextRunDate(): ?string
 	{
-		$cronCommand = $this->cron->minute->value . ' ' . $this->cron->hour->value . ' ' . $this->cron->day->value . ' ' . $this->cron->month->value . ' ' . $this->cron->dayofweek->value . ' root ' . $this->controller;
-		$enabledCrons = $this->_readCronFile();
-
-		if ($this->status->value === self::StatusStarted) {
-			$enabledCrons[(string) $this->id] = $cronCommand;
-		} else {
-			unset($enabledCrons[(string) $this->id]);
+		if (!$this->id) {
+			return null;
 		}
-
-		$this->_saveCronFile($enabledCrons);
-
-		return parent::Save($performValidationBeforeSave);
-	}
-
-	/**
-	 * Deletes the backup job and removes it from the cron file
-	 * @public
-	 * @return bool|QueryInfo
-	 */
-	private function _readCronFile(): array
-	{
-		$path = App::$appRoot . 'bin/cron';
-		$lines = '';
-		if (File::Exists($path)) {
-			$lines = File::Read($path);
+		$reader = Manager::Instance()->FindJobInQueue(
+			BackupJob::Queue,
+			BackupJob::class,
+			ExtendedObject::class,
+			['backup' => (int) $this->id, 'scheduled' => true]
+		);
+		if (!$reader) {
+			return null;
 		}
-
-		$lines = $lines ? explode("\n", $lines) : [];
-
-		$ret = [];
-		for ($i = 0; $i < count($lines) - 1; $i += 2) {
-			$ret[(string) trim($lines[$i], '# ')] = $lines[$i + 1];
-		}
-
-		return $ret;
-
-	}
-
-	/**
-	 * Saves the cron file with the provided commands
-	 * @private
-	 * @param array $commands The commands to save in the cron file
-	 * @return void
-	 */
-	private function _saveCronFile($commands): void
-	{
-
-		$lines = [];
-		$path = App::$appRoot . 'bin/cron';
-		shell_exec('sudo chmod 777 ' . $path);
-		foreach ($commands as $id => $command) {
-			$lines[] = '# ' . $id;
-			$lines[] = $command;
-		}
-
-		File::Write($path, implode("\n", $lines) . "\n");
-		shell_exec('sudo chmod 655 ' . $path);
-
+		$job = Manager::Instance()->GetJobById((int) $reader[0]->id);
+		return $job ? ((string) $job->datestart ?: null) : null;
 	}
 
 }

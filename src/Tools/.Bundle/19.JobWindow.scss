@@ -1,0 +1,19 @@
+.app-modules-tools-jobwindow {
+
+    .app-component-window-content {
+        max-width: 90vw;
+        max-height: 75vh;
+        overflow: auto;
+    }
+
+    [data-object-name="details"] {
+        .app-textarea-viewer-component {
+            display: block;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    }
+}

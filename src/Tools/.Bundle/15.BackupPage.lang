@@ -1,90 +1,16 @@
-tools-backups-create-title:
-  ru: Создание слепка системы
-  en: Create a system snapshot
-  hy: Ստեղծեք համակարգի պատկեր
-  it: Crea un'immagine di sistema
-  es: Crear una instantánea del sistema
-  kk: Жүйенің суретін жасау
-  uz: Tizim suratini yaratish
-  cz: Vytvořit snímek systému
-  de: Systemabbild erstellen
-  tr: Sistem anlık görüntüsü oluştur
-  zh: 创建系统快照
-  fa: ایجاد تصویر سیستم
-tools-backup-create:
-  ru: Создать слепок
-  en: Create a snapshot
-  hy: Ստեղծեք լուսանկար
-  it: Crea un'immagine
-  es: Crear una instantánea
-  kk: Сурет жасау
-  uz: Surat yaratish
-  cz: Vytvořit snímek
-  de: Abbild erstellen
-  tr: Anlık görüntü oluştur
-  zh: 创建快照
-  fa: ایجاد تصویر فوری
-tools-backup-create-info:
-  ru: Нажмите на кнопку «создать слепок» и дождитесь окончания процесса. После
-    завершения в списке слепкой внизу этой страницы появится новый пункт
-    отмеченный датой
-  en: Click on the "create impression" button and wait for the process to finish.
-    When completed, a new item marked with the date will appear in the list of
-    impressions at the bottom of this page.
-  hy: "Կտտացրեք «ստեղծել տպավորություն» կոճակը և սպասեք գործընթացի ավարտին:
-    Ավարտելուց հետո ամսաթվով նշված նոր տարրը կհայտնվի այս էջի ներքևում գտնվող
-    տպավորությունների ցանկում:"
-  it: Fare clic sul pulsante "crea immagine" e attendere il completamento del
-    processo. Al termine, verrà visualizzato un nuovo elemento contrassegnato
-    con la data nell'elenco delle immagini in basso a questa pagina.
-  es: Haga clic en el botón "crear instantánea" y espere a que finalice el
-    proceso. Cuando se complete, aparecerá un nuevo elemento marcado con la
-    fecha en la lista de instantáneas en la parte inferior de esta página.
-  kk: «Сурет жасау» түймесін басып, процестің аяқталуын күтіңіз. Аяқталғаннан
-    кейін, осы беттің төменгі жағындағы суреттер тізімінде күнмен белгіленген
-    жаңа элемент пайда болады.
-  uz: «Surat yaratish» tugmasini bosing va jarayon tugashini kuting.
-    Tugallangandan so'ng, ushbu sahifaning pastki qismidagi suratlar ro'yxatida
-    sana bilan belgilangan yangi element paydo bo'ladi.
-  cz: Klikněte na tlačítko „vytvořit snímek“ a počkejte na dokončení procesu. Po
-    dokončení se v seznamu snímků ve spodní části této stránky objeví nová
-    položka označená datem.
-  de: Klicken Sie auf die Schaltfläche „Abbild erstellen“ und warten Sie, bis der
-    Vorgang abgeschlossen ist. Nach Abschluss erscheint ein neuer Eintrag mit
-    dem Datum in der Liste der Abbilder am unteren Rand dieser Seite.
-  tr: “İzlenim oluştur” butonuna tıklayın ve işlemin bitmesini bekleyin.
-    Tamamlandığında, bu sayfanın altındaki izlenimler listesinde tarih ile
-    işaretlenmiş yeni bir öğe görünecektir.
-  zh: 点击“创建快照”按钮并等待过程完成。完成后，页面底部的快照列表中会出现一个带日期的新项。
-  fa: روی دکمه «ایجاد تصویر فوری» کلیک کنید و منتظر بمانید تا فرآیند به پایان
-    برسد. پس از اتمام، یک مورد جدید با تاریخ در لیست تصاویر فوری در پایین این
-    صفحه ظاهر خواهد شد.
-tools-backups-points-title:
-  ru: Список созданных слепков
-  en: List of created impressions
-  hy: Ստեղծված տպավորությունների ցանկ
-  it: Elenco delle immagini create
-  es: Lista de instantáneas creadas
-  kk: Жасалған суреттер тізімі
-  uz: Yaratilgan suratlar ro'yxati
-  cz: Seznam vytvořených snímků
-  de: Liste der erstellten Abbilder
-  tr: Oluşturulan izlenimlerin listesi
-  zh: 已创建快照列表
-  fa: لیست تصاویر فوری ایجاد شده
 tools-backups-dataempty:
-  ru: Слепки не найдены
-  en: Snapshots not found
-  hy: Պատկերները չեն գտնվել
-  it: Immagini non trovate
-  es: Instantáneas no encontradas
-  kk: Суреттер табылмады
-  uz: Suratlar topilmadi
-  cz: Snímky nenalezeny
-  de: Keine Abbilder gefunden
-  tr: Anlık görüntü bulunamadı
-  zh: 未找到快照
-  fa: تصویر فوری یافت نشد
+  ru: Расписаний пока нет. Нажмите «Добавить расписание»
+  en: No schedules yet. Click “Add schedule”
+  hy: Ժամանակացույցեր դեռ չկան։ Սեղմեք «Ավելացնել ժամանակացույց»
+  it: Nessuna pianificazione. Fai clic su «Aggiungi pianificazione»
+  es: Aún no hay programaciones. Pulse «Añadir programación»
+  kk: Кестелер әлі жоқ. «Кесте қосу» түймесін басыңыз
+  uz: Jadvallar hali yo‘q. «Jadval qo‘shish» tugmasini bosing
+  cz: Zatím žádné plány. Klikněte na „Přidat plán“
+  de: Noch keine Zeitpläne. Klicken Sie auf „Zeitplan hinzufügen“
+  tr: Henüz zamanlama yok. «Zamanlama ekle»ye tıklayın
+  zh: 暂无计划。点击“添加计划”
+  fa: هنوز زمان‌بندی وجود ندارد. روی «افزودن زمان‌بندی» کلیک کنید
 tools-backups-points-status:
   ru: Статус
   en: Status
@@ -98,19 +24,6 @@ tools-backups-points-status:
   tr: Durum
   zh: 状态
   fa: وضعیت
-tools-backups-points-running:
-  ru: Работает
-  en: Running
-  hy: Վազում
-  it: In esecuzione
-  es: En ejecución
-  kk: Жұмыс істеп тұр
-  uz: Ishlayapti
-  cz: Probíhá
-  de: Läuft
-  tr: Çalışıyor
-  zh: 运行中
-  fa: در حال اجرا
 tools-backups-points-name:
   ru: Наименование
   en: Name
@@ -137,19 +50,6 @@ tools-backups-points-cron:
   tr: Zamanlayıcı
   zh: 调度器
   fa: زمان‌بندی‌کننده
-tools-backups-points-file:
-  ru: Шаблон названия файла
-  en: File name template
-  hy: Ֆայլի անվան ձևանմուշ
-  it: Modello di nome file
-  es: Plantilla de nombre de archivo
-  kk: Файл атауының үлгісі
-  uz: Fayl nomi shabloni
-  cz: Šablona názvu souboru
-  de: Dateinamensvorlage
-  tr: Dosya adı şablonu
-  zh: 文件名模板
-  fa: قالب نام فایل
 tools-backups-windowtitle-editbackup:
   ru: Редактировать задание
   en: Edit task
@@ -241,3 +141,358 @@ tools-backups-deletedata1message-delete:
   tr: Sil
   zh: 删除
   fa: حذف
+tools-backups-files-title:
+  ru: Архивы слепков
+  en: Snapshot archives
+  hy: Պատկերների արխիվներ
+  it: Archivi delle istantanee
+  es: Archivos de instantáneas
+  kk: Сурет мұрағаттары
+  uz: Surat arxivlari
+  cz: Archivy snímků
+  de: Snapshot-Archive
+  tr: Anlık görüntü arşivleri
+  zh: 快照归档
+  fa: بایگانی تصاویر
+tools-backups-files-info:
+  ru: Слепок содержит дампы баз данных, конфигурацию и ресурсы сайта
+  en: A snapshot contains database dumps, configuration and site resources
+  hy: Պատկերը պարունակում է տվյալների բազաների պատճենները, կարգավորումները և կայքի
+    ռեսուրսները
+  it: Una istantanea contiene i dump dei database, la configurazione e le risorse
+    del sito
+  es: Una instantánea contiene volcados de bases de datos, configuración y
+    recursos del sitio
+  kk: Суретте дерекқор дамптары, конфигурация және сайт ресурстары бар
+  uz: Suratda maʼlumotlar bazasi damplari, sozlamalar va sayt resurslari bor
+  cz: Snímek obsahuje výpisy databází, konfiguraci a prostředky webu
+  de: Ein Snapshot enthält Datenbank-Dumps, Konfiguration und Website-Ressourcen
+  tr: Anlık görüntü veritabanı dökümlerini, yapılandırmayı ve site kaynaklarını
+    içerir
+  zh: 快照包含数据库转储、配置和站点资源
+  fa: تصویر شامل نسخه‌های پایگاه داده، پیکربندی و منابع سایت است
+tools-backups-run-now:
+  ru: Создать слепок сейчас
+  en: Create snapshot now
+  hy: Ստեղծել պատկեր հիմա
+  it: Crea istantanea ora
+  es: Crear instantánea ahora
+  kk: Қазір сурет жасау
+  uz: Hozir surat yaratish
+  cz: Vytvořit snímek nyní
+  de: Snapshot jetzt erstellen
+  tr: Şimdi anlık görüntü oluştur
+  zh: 立即创建快照
+  fa: ایجاد تصویر اکنون
+tools-backups-run-queued:
+  ru: Слепок поставлен в очередь, ход выполнения отображается в журнале
+  en: The snapshot is queued, progress is shown in the log
+  hy: Պատկերը հերթագրված է, ընթացքը ցուցադրվում է մատյանում
+  it: Istantanea in coda, il progresso è mostrato nel registro
+  es: La instantánea está en cola, el progreso se muestra en el registro
+  kk: Сурет кезекке қойылды, барысы журналда көрсетіледі
+  uz: Surat navbatga qoʻyildi, jarayon jurnalda koʻrsatiladi
+  cz: Snímek je ve frontě, průběh se zobrazuje v protokolu
+  de: Der Snapshot ist eingereiht, der Fortschritt wird im Protokoll angezeigt
+  tr: Anlık görüntü kuyruğa alındı, ilerleme günlükte gösterilir
+  zh: 快照已加入队列，进度显示在日志中
+  fa: تصویر در صف قرار گرفت، پیشرفت در گزارش نمایش داده می‌شود
+tools-backups-restore-queued:
+  ru: Восстановление поставлено в очередь, ход выполнения отображается в журнале
+  en: Restore is queued, progress is shown in the log
+  hy: Վերականգնումը հերթագրված է, ընթացքը ցուցադրվում է մատյանում
+  it: Ripristino in coda, il progresso è mostrato nel registro
+  es: La restauración está en cola, el progreso se muestra en el registro
+  kk: Қалпына келтіру кезекке қойылды, барысы журналда көрсетіледі
+  uz: Tiklash navbatga qoʻyildi, jarayon jurnalda koʻrsatiladi
+  cz: Obnovení je ve frontě, průběh se zobrazuje v protokolu
+  de: Die Wiederherstellung ist eingereiht, der Fortschritt wird im Protokoll
+    angezeigt
+  tr: Geri yükleme kuyruğa alındı, ilerleme günlükte gösterilir
+  zh: 恢复已加入队列，进度显示在日志中
+  fa: بازیابی در صف قرار گرفت، پیشرفت در گزارش نمایش داده می‌شود
+tools-backups-files-empty:
+  ru: Архивов пока нет. Нажмите «Создать слепок сейчас»
+  en: No archives yet. Click “Create snapshot now”
+  hy: Արխիվներ դեռ չկան։ Սեղմեք «Ստեղծել պատկեր հիմա»
+  it: Nessun archivio. Fai clic su «Crea istantanea ora»
+  es: Aún no hay archivos. Pulse «Crear instantánea ahora»
+  kk: Мұрағаттар әлі жоқ. «Қазір сурет жасау» батырмасын басыңыз
+  uz: Hali arxivlar yoʻq. «Hozir surat yaratish» tugmasini bosing
+  cz: Zatím žádné archivy. Klikněte na „Vytvořit snímek nyní“
+  de: Noch keine Archive. Klicken Sie auf „Snapshot jetzt erstellen“
+  tr: Henüz arşiv yok. “Şimdi anlık görüntü oluştur” düğmesine tıklayın
+  zh: 暂无归档。请点击“立即创建快照”
+  fa: هنوز بایگانی وجود ندارد. روی «ایجاد تصویر اکنون» کلیک کنید
+tools-backups-files-date:
+  ru: Дата
+  en: Date
+  hy: Ամսաթիվ
+  it: Data
+  es: Fecha
+  kk: Күні
+  uz: Sana
+  cz: Datum
+  de: Datum
+  tr: Tarih
+  zh: 日期
+  fa: تاریخ
+tools-backups-files-name:
+  ru: Файл
+  en: File
+  hy: Ֆայլ
+  it: File
+  es: Archivo
+  kk: Файл
+  uz: Fayl
+  cz: Soubor
+  de: Datei
+  tr: Dosya
+  zh: 文件
+  fa: فایل
+tools-backups-files-size:
+  ru: Размер
+  en: Size
+  hy: Չափ
+  it: Dimensione
+  es: Tamaño
+  kk: Өлшемі
+  uz: Hajmi
+  cz: Velikost
+  de: Größe
+  tr: Boyut
+  zh: 大小
+  fa: اندازه
+tools-backups-files-download:
+  ru: Скачать
+  en: Download
+  hy: Ներբեռնել
+  it: Scarica
+  es: Descargar
+  kk: Жүктеп алу
+  uz: Yuklab olish
+  cz: Stáhnout
+  de: Herunterladen
+  tr: İndir
+  zh: 下载
+  fa: دانلود
+tools-backups-files-restore:
+  ru: Восстановить систему из слепка
+  en: Restore the system from snapshot
+  hy: Վերականգնել համակարգը պատկերից
+  it: Ripristina il sistema dalla istantanea
+  es: Restaurar el sistema desde la instantánea
+  kk: Жүйені суреттен қалпына келтіру
+  uz: Tizimni suratdan tiklash
+  cz: Obnovit systém ze snímku
+  de: System aus Snapshot wiederherstellen
+  tr: Sistemi anlık görüntüden geri yükle
+  zh: 从快照恢复系统
+  fa: بازیابی سیستم از تصویر
+tools-backups-files-delete:
+  ru: Удалить
+  en: Delete
+  hy: Ջնջել
+  it: Elimina
+  es: Eliminar
+  kk: Жою
+  uz: Oʻchirish
+  cz: Smazat
+  de: Löschen
+  tr: Sil
+  zh: 删除
+  fa: حذف
+tools-backups-files-restore-title:
+  ru: Восстановление системы
+  en: System restore
+  hy: Համակարգի վերականգնում
+  it: Ripristino del sistema
+  es: Restauración del sistema
+  kk: Жүйені қалпына келтіру
+  uz: Tizimni tiklash
+  cz: Obnovení systému
+  de: Systemwiederherstellung
+  tr: Sistem geri yükleme
+  zh: 系统恢复
+  fa: بازیابی سیستم
+tools-backups-files-restore-message:
+  ru: Базы данных и ресурсы сайта будут заменены данными из «%s». Перед
+    восстановлением автоматически создаётся слепок текущего состояния.
+    Конфигурация и composer-файлы не восстанавливаются. Продолжить?
+  en: Databases and site resources will be replaced with data from “%s”. A
+    snapshot of the current state is created automatically first. Configuration
+    and composer files are not restored. Continue?
+  hy: Տվյալների բազաները և կայքի ռեսուրսները կփոխարինվեն «%s»-ի տվյալներով։
+    Նախապես ավտոմատ կստեղծվի ընթացիկ վիճակի պատկեր։ Կարգավորումները և composer
+    ֆայլերը չեն վերականգնվում։ Շարունակե՞լ
+  it: I database e le risorse del sito saranno sostituiti con i dati di «%s».
+    Prima viene creata automaticamente una istantanea dello stato attuale.
+    Configurazione e file composer non vengono ripristinati. Continuare?
+  es: Las bases de datos y los recursos del sitio se reemplazarán con los datos de
+    «%s». Antes se crea automáticamente una instantánea del estado actual. La
+    configuración y los archivos composer no se restauran. ¿Continuar?
+  kk: Дерекқорлар мен сайт ресурстары «%s» деректерімен ауыстырылады. Алдымен
+    ағымдағы күйдің суреті автоматты түрде жасалады. Конфигурация мен composer
+    файлдары қалпына келтірілмейді. Жалғастыру керек пе?
+  uz: Maʼlumotlar bazalari va sayt resurslari «%s» maʼlumotlari bilan
+    almashtiriladi. Avval joriy holat surati avtomatik yaratiladi. Sozlamalar va
+    composer fayllari tiklanmaydi. Davom etilsinmi?
+  cz: Databáze a prostředky webu budou nahrazeny daty z „%s“. Nejprve se
+    automaticky vytvoří snímek aktuálního stavu. Konfigurace a soubory composer
+    se neobnovují. Pokračovat?
+  de: Datenbanken und Website-Ressourcen werden durch Daten aus „%s“ ersetzt.
+    Zuvor wird automatisch ein Snapshot des aktuellen Zustands erstellt.
+    Konfiguration und Composer-Dateien werden nicht wiederhergestellt.
+    Fortfahren?
+  tr: Veritabanları ve site kaynakları “%s” verileriyle değiştirilecek. Önce
+    mevcut durumun anlık görüntüsü otomatik olarak oluşturulur. Yapılandırma ve
+    composer dosyaları geri yüklenmez. Devam edilsin mi?
+  zh: 数据库和站点资源将被“%s”中的数据替换。恢复前会自动创建当前状态的快照。配置和 composer 文件不会恢复。是否继续？
+  fa: پایگاه‌های داده و منابع سایت با داده‌های «%s» جایگزین می‌شوند. ابتدا به‌طور
+    خودکار از وضعیت فعلی تصویر گرفته می‌شود. پیکربندی و فایل‌های composer
+    بازیابی نمی‌شوند. ادامه می‌دهید؟
+tools-backups-files-restore-confirm:
+  ru: Восстановить
+  en: Restore
+  hy: Վերականգնել
+  it: Ripristina
+  es: Restaurar
+  kk: Қалпына келтіру
+  uz: Tiklash
+  cz: Obnovit
+  de: Wiederherstellen
+  tr: Geri yükle
+  zh: 恢复
+  fa: بازیابی
+tools-backups-files-delete-title:
+  ru: Удаление архива
+  en: Delete archive
+  hy: Արխիվի ջնջում
+  it: Eliminazione archivio
+  es: Eliminar archivo
+  kk: Мұрағатты жою
+  uz: Arxivni oʻchirish
+  cz: Smazání archivu
+  de: Archiv löschen
+  tr: Arşivi sil
+  zh: 删除归档
+  fa: حذف بایگانی
+tools-backups-files-delete-message:
+  ru: Удалить архив «%s»? Это действие нельзя отменить.
+  en: Delete archive “%s”? This cannot be undone.
+  hy: Ջնջե՞լ «%s» արխիվը։ Այս գործողությունը հնարավոր չէ չեղարկել։
+  it: Eliminare archivio «%s»? Questa azione non può essere annullata.
+  es: ¿Eliminar el archivo «%s»? Esta acción no se puede deshacer.
+  kk: «%s» мұрағатын жою керек пе? Бұл әрекетті болдырмау мүмкін емес.
+  uz: «%s» arxivi oʻchirilsinmi? Bu amalni bekor qilib boʻlmaydi.
+  cz: Smazat archiv „%s“? Tuto akci nelze vrátit.
+  de: Archiv „%s“ löschen? Dies kann nicht rückgängig gemacht werden.
+  tr: “%s” arşivi silinsin mi? Bu işlem geri alınamaz.
+  zh: 删除归档“%s”？此操作无法撤销。
+  fa: بایگانی «%s» حذف شود؟ این عمل قابل بازگشت نیست.
+tools-backups-schedules-title:
+  ru: Расписание
+  en: Schedule
+  hy: Ժամանակացույց
+  it: Pianificazione
+  es: Programación
+  kk: Кесте
+  uz: Jadval
+  cz: Plán
+  de: Zeitplan
+  tr: Zamanlama
+  zh: 计划
+  fa: زمان‌بندی
+tools-backups-schedules-info:
+  ru: Включённые задания автоматически создают слепки по cron-выражению
+  en: Enabled tasks create snapshots automatically by the cron expression
+  hy: Միացված առաջադրանքները ավտոմատ ստեղծում են պատկերներ cron արտահայտությամբ
+  it: Le attività abilitate creano istantanee automaticamente secondo la
+    espressione cron
+  es: Las tareas habilitadas crean instantáneas automáticamente según la expresión
+    cron
+  kk: Қосылған тапсырмалар cron өрнегі бойынша суреттерді автоматты түрде жасайды
+  uz: Yoqilgan vazifalar cron ifodasi boʻyicha suratlarni avtomatik yaratadi
+  cz: Povolené úlohy vytvářejí snímky automaticky podle výrazu cron
+  de: Aktivierte Aufgaben erstellen Snapshots automatisch nach dem Cron-Ausdruck
+  tr: Etkin görevler cron ifadesine göre anlık görüntüleri otomatik oluşturur
+  zh: 已启用的任务按 cron 表达式自动创建快照
+  fa: وظایف فعال به‌طور خودکار طبق عبارت cron تصویر ایجاد می‌کنند
+tools-backups-schedules-add:
+  ru: Добавить расписание
+  en: Add schedule
+  hy: Ավելացնել ժամանակացույց
+  it: Aggiungi pianificazione
+  es: Añadir programación
+  kk: Кесте қосу
+  uz: Jadval qoʻshish
+  cz: Přidat plán
+  de: Zeitplan hinzufügen
+  tr: Zamanlama ekle
+  zh: 添加计划
+  fa: افزودن زمان‌بندی
+tools-backups-points-nextrun:
+  ru: Следующий запуск
+  en: Next run
+  hy: Հաջորդ գործարկում
+  it: Prossima esecuzione
+  es: Próxima ejecución
+  kk: Келесі іске қосу
+  uz: Keyingi ishga tushirish
+  cz: Další spuštění
+  de: Nächster Lauf
+  tr: Sonraki çalışma
+  zh: 下次运行
+  fa: اجرای بعدی
+tools-backups-status-running:
+  ru: Выполняется
+  en: Running
+  hy: Կատարվում է
+  it: In esecuzione
+  es: En ejecución
+  kk: Орындалуда
+  uz: Bajarilmoqda
+  cz: Probíhá
+  de: Läuft
+  tr: Çalışıyor
+  zh: 运行中
+  fa: در حال اجرا
+tools-backups-status-started:
+  ru: Включено
+  en: Enabled
+  hy: Միացված
+  it: Abilitato
+  es: Habilitado
+  kk: Қосулы
+  uz: Yoqilgan
+  cz: Povoleno
+  de: Aktiviert
+  tr: Etkin
+  zh: 已启用
+  fa: فعال
+tools-backups-status-paused:
+  ru: Остановлено
+  en: Stopped
+  hy: Կանգնեցված
+  it: Fermato
+  es: Detenido
+  kk: Тоқтатылған
+  uz: Toʻxtatilgan
+  cz: Zastaveno
+  de: Angehalten
+  tr: Durduruldu
+  zh: 已停止
+  fa: متوقف
+tools-backups-contextmenu-run:
+  ru: Запустить сейчас
+  en: Run now
+  hy: Գործարկել հիմա
+  it: Esegui ora
+  es: Ejecutar ahora
+  kk: Қазір іске қосу
+  uz: Hozir ishga tushirish
+  cz: Spustit nyní
+  de: Jetzt ausführen
+  tr: Şimdi çalıştır
+  zh: 立即运行
+  fa: اجرا اکنون

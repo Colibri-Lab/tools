@@ -9,4 +9,20 @@
             @include icon-tint(var(--tree-icon-color));
         }
     }
+    .app-modules-tools-settingstree-group-node {
+        .icon {
+            @include icon-tint(var(--tree-icon-folder));
+        }
+        .app-modules-tools-settingstree-group-count {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 0 6px;
+            border-radius: 9px;
+            background: var(--color-surface-sunken);
+            color: var(--color-text-muted);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            line-height: 18px;
+        }
+    }
 }

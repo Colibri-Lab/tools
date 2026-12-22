@@ -1,35 +1,104 @@
 <div ComponentName="App.Modules.Tools.BackupPage">
+<!-- tools-backups -->
 
-
-    <Pane name="top" shown="true">
-        <H1 shown="true">#{tools-backups-create-title}</H1>
-        <SuccessButton name="create" shown="true" value="#{tools-backup-create}" />
-        <TextSpan shown="true" name="info">#{tools-backup-create-info}</TextSpan>
-        <ProgressBar name="progress" shown="true" />
-    </Pane>
-    <Pane name="bottom" shown="true">
-        <H2 shown="true">#{tools-backups-points-title}</H2>
-        <App.Modules.Tools.BackupsGrid name="backups" shown="true" selectionMode="fullrow" hasContextMenu="true" binding="app.tools.backups" emptyMessage="#{tools-backups-dataempty}">
-            <component-header>
-                <component-columns>
-                    <Grid.Column name="status" shown="true" value="#{tools-backups-points-status}" width="15%" resizable="true" viewer="Colibri.UI.SelectViewer" />
-                    <Grid.Column name="running" shown="true" value="#{tools-backups-points-running}" width="10%" resizable="true" viewer="Colibri.UI.CheckboxViewer" />
-                    <Grid.Column name="name" shown="true" value="#{tools-backups-points-name}" width="55%" resizable="true" />
-                    <Grid.Column name="cron" shown="true" value="#{tools-backups-points-cron}" width="15%" resizable="true">
-                        <params>
-                            {
-                                render: (cell, row) => {
-                                    const cron = cell.value;
-                                    return cron.minute.title + ' ' + cron.hour.title + ' ' + cron.day.title + ' ' + cron.month.title + ' ' + cron.dayofweek.title;
-                                }
-                            }
-                        </params>
-                    </Grid.Column>
-                    <Grid.Column name="file" shown="true" value="#{tools-backups-points-file}" width="15%" resizable="false" />
-                </component-columns>
-            </component-header>
-        </App.Modules.Tools.BackupsGrid>
-    </Pane>
-
+	<Split name="split" shown="true" hasHandle="true">
+		<Pane name="files-pane" shown="true">
+			<FlexBox name="head" shown="true">
+				<FlexBox name="titles" shown="true">
+					<H2 name="ttl" shown="true">#{tools-backups-files-title}</H2>
+					<TextSpan name="info" shown="true">#{tools-backups-files-info}</TextSpan>
+				</FlexBox>
+				<SuccessButton name="run" shown="true" icon="Colibri.UI.PlusIcon" value="#{tools-backups-run-now}" />
+			</FlexBox>
+			<App.Modules.Tools.BackupFilesGrid name="files" shown="true" selectionMode="fullrow" multiple="false" showCheckboxes="false" hasContextMenu="true" binding="app.tools.backupfiles" emptyMessage="#{tools-backups-files-empty}">
+				<component-header>
+					<component-columns>
+						<Grid.Column name="date" shown="true" value="#{tools-backups-files-date}" width="25%" resizable="true" />
+						<Grid.Column name="name" shown="true" value="#{tools-backups-files-name}" width="55%" resizable="true" />
+						<Grid.Column name="size" shown="true" value="#{tools-backups-files-size}" width="20%" resizable="false">
+							<json-tag><![CDATA[
+								{
+									params: {
+										render: (cell, row) => {
+											let size = parseInt(cell.value) || 0;
+											const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+											let unit = 0;
+											while (size >= 1024 && unit < units.length - 1) {
+												size = size / 1024;
+												unit++;
+											}
+											return (unit === 0 ? size : size.toFixed(1)) + ' ' + units[unit];
+										}
+									}
+								}
+							]]></json-tag>
+						</Grid.Column>
+					</component-columns>
+				</component-header>
+			</App.Modules.Tools.BackupFilesGrid>
+		</Pane>
+		<Pane name="schedules-pane" shown="true">
+			<FlexBox name="head" shown="true">
+				<FlexBox name="titles" shown="true">
+					<H2 name="ttl" shown="true">#{tools-backups-schedules-title}</H2>
+					<TextSpan name="info" shown="true">#{tools-backups-schedules-info}</TextSpan>
+				</FlexBox>
+				<SimpleButton name="create" shown="true" icon="Colibri.UI.PlusIcon" value="#{tools-backups-schedules-add}" />
+			</FlexBox>
+			<App.Modules.Tools.BackupsGrid name="backups" shown="true" selectionMode="fullrow" multiple="false" showCheckboxes="false" hasContextMenu="true" binding="app.tools.backups" emptyMessage="#{tools-backups-dataempty}">
+				<component-header>
+					<component-columns>
+						<Grid.Column name="name" shown="true" value="#{tools-backups-points-name}" width="30%" resizable="true" />
+						<Grid.Column name="status" shown="true" value="#{tools-backups-points-status}" width="18%" resizable="true">
+							<json-tag><![CDATA[
+								{
+									params: {
+										render: (cell, row) => {
+											const status = cell.value?.value ?? cell.value;
+											const running = row.value?.running == true || row.value?.running == 1;
+											if (running) {
+												return '<span class="-badge -running">#{tools-backups-status-running}</span>';
+											}
+											if (status === 'started') {
+												return '<span class="-badge -started">#{tools-backups-status-started}</span>';
+											}
+											return '<span class="-badge -paused">#{tools-backups-status-paused}</span>';
+										}
+									}
+								}
+							]]></json-tag>
+						</Grid.Column>
+						<Grid.Column name="cron" shown="true" value="#{tools-backups-points-cron}" width="22%" resizable="true">
+							<json-tag><![CDATA[
+								{
+									params: {
+										render: (cell, row) => {
+											const cron = cell.value;
+											if (!cron) {
+												return '';
+											}
+											const part = (p) => String(p?.title ?? p?.value ?? p ?? '*');
+											return '<code>' + [cron.minute, cron.hour, cron.day, cron.month, cron.dayofweek].map(part).join(' ').encodeHTML() + '</code>';
+										}
+									}
+								}
+							]]></json-tag>
+						</Grid.Column>
+						<Grid.Column name="nextrun" shown="true" value="#{tools-backups-points-nextrun}" width="30%" resizable="false">
+							<json-tag><![CDATA[
+								{
+									params: {
+										render: (cell, row) => {
+											return cell.value ? String(cell.value).encodeHTML() : '<span class="-muted">—</span>';
+										}
+									}
+								}
+							]]></json-tag>
+						</Grid.Column>
+					</component-columns>
+				</component-header>
+			</App.Modules.Tools.BackupsGrid>
+		</Pane>
+	</Split>
 
 </div>

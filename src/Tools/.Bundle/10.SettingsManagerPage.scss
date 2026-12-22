@@ -24,7 +24,8 @@
             }
         }
         .app-component-split-left {
-            flex: 0 0 20%;
+            flex: 0 0 30%;
+            min-width: 320px;
         }
         .app-component-split-right {
             padding-left: 20px;

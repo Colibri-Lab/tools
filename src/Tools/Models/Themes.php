@@ -121,8 +121,11 @@ class Themes extends BaseModelDataTable
     }
 
     /**
-     * Returns the current theme
+     * Returns the selected theme of the domain, or its current theme when none is selected
+     * or the selected theme does not exist
      * @param string $domain The domain to get the current theme for
+     * @param string|null $selectedTheme Name of the theme to load instead of the current one
+     * @param bool $useCookie Whether the "theme" cookie overrides the selected theme name
      * @return Theme|null
      * @public
      * @static
@@ -135,12 +138,14 @@ class Themes extends BaseModelDataTable
         $filter = '{domain}=[[domain:string]]';
         $params = ['domain' => $domain];
         if ($selectedTheme) {
-            $filter .= ' and {name}=[[name:string]]';
-            $params['name'] = $selectedTheme;
-        } else {
-            $filter .= ' and {current}=1';
+            $table = self::LoadByFilter(1, 1, $filter . ' and {name}=[[name:string]]', null, $params + ['name' => $selectedTheme], false);
+            if ($table && $table->Count() > 0) {
+                return $table->First();
+            }
+            // The selected theme may no longer exist (for example, light and dark themes were merged
+            // into one theme with dark values): fall back to the current theme of the domain.
         }
-        $table = self::LoadByFilter(1, 1, $filter, null, $params, false);
+        $table = self::LoadByFilter(1, 1, $filter . ' and {current}=1', null, $params, false);
         return $table && $table->Count() > 0 ? $table->First() : null;
     }
 

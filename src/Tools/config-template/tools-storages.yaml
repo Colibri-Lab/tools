@@ -765,7 +765,7 @@ backups:
       params:
         required: false
         enabled: true
-        readonly: true
+        readonly: false
         visual: false
         code: ""
         list: true
@@ -1431,13 +1431,13 @@ backups:
         kk: Файл атауының үлгісі
         uz: Fayl nomi shabloni
       note:
-        ru: Введите шаблон названия файла, например backup_{date}_{index}.backup
-        en: Enter a template for the file name, for example backup_{date}_{index}.backup
-        hy: Մուտքագրեք ֆայլի անունը Կաղապար, օրինակ backup_ {date}_{index}.backup
-        it: Inserisci un modello per il nome del file, ad esempio backup_{date}_{index}.backup
-        es: Ingrese una plantilla para el nombre del archivo, por ejemplo backup_{date}_{index}.backup
-        kk: Файл атауы үлгісін енгізіңіз, мисалы backup_{date}_{index}.backup
-        uz: Fayl nomi shablonini kiriting, masalan backup_{date}_{index}.backup
+        ru: Введите шаблон названия файла, например backup_[[date]]_[[index]].backup
+        en: Enter a template for the file name, for example backup_[[date]]_[[index]].backup
+        hy: Մուտքագրեք ֆայլի անունը Կաղապար, օրինակ backup_[[date]]_[[index]].backup
+        it: Inserisci un modello per il nome del file, ad esempio backup_[[date]]_[[index]].backup
+        es: Ingrese una plantilla para el nombre del archivo, por ejemplo backup_[[date]]_[[index]].backup
+        kk: Файл атауы үлгісін енгізіңіз, мисалы backup_[[date]]_[[index]].backup
+        uz: Fayl nomi shablonini kiriting, masalan backup_[[date]]_[[index]].backup
       type: varchar
       length: "255"
       component: Colibri.UI.Forms.Text

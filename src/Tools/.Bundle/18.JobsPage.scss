@@ -1,53 +1,75 @@
 .app-jobs-page-component {
     height: 100%;
+    overflow: hidden;
 
-    [data-object-name="split-vr"] {
-        width: 100%;
-        height: 100%;
-        
-        .app-component-split-left {
-            flex: 0 0 50%;
-        }
-        .app-component-split-right {
-            
-        }
-    }
-
+    [data-object-name="split-vr"],
     [data-object-name="split-hr"] {
         width: 100%;
         height: 100%;
-        
-        .app-component-split-left {
-            flex: 0 0 50%;
-        }
-        .app-component-split-right {
-            
-        }
+        min-height: 0;
+        overflow: hidden;
 
+        > .app-component-split-left,
+        > .app-component-split-right {
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+    }
+
+    [data-object-name="split-vr"] > .app-component-split-left {
+        flex: 0 0 40%;
+    }
+
+    [data-object-name="split-hr"] > .app-component-split-left {
+        flex: 0 0 50%;
+    }
+
+    [data-object-name="top"],
+    [data-object-name="bottom"],
+    [data-object-name="left"],
+    [data-object-name="right"] {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+
+        > .app-ui-grid-container {
+            flex: 1 1 auto;
+            height: auto;
+            min-height: 0;
+            overflow: auto;
+        }
     }
 
     [data-object-name="top"] {
         padding-bottom: 20px;
-        [data-object-name="active-pipelines"] {
-            height: calc(100% - 40px);
-        }
     }
 
     [data-object-name="left"] {
         padding-top: 20px;
         padding-right: 20px;
-        [data-object-name="successed-pipelines"] {
-            height: calc(100% - 40px);
-        }
     }
 
     [data-object-name="right"] {
         padding-top: 20px;
         padding-left: 20px;
-        [data-object-name="error-pipelines"] {
-            height: calc(100% - 40px);
-        }
     }
 
-    
+    [data-object-name="ttl"] {
+        flex: 0 0 auto;
+    }
+
+    [data-object-name="hint"] {
+        flex: 0 0 auto;
+        margin: -4px 0 8px;
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+    }
+
+    .app-ui-grid-container .app-ui-row {
+        cursor: pointer;
+    }
 }

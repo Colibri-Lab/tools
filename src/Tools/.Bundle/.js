@@ -29,6 +29,7 @@ App.Modules.Tools = class extends Colibri.Modules.Module {
         this._store.AddPathLoader('tools.settings', () => this.Settings(true));
         this._store.AddPathLoader('tools.notices', () => this.Notices(true));
         this._store.AddPathLoader('tools.backups', () => this.Backups(true));
+        this._store.AddPathLoader('tools.backupfiles', () => this.BackupFiles(true));
         this._store.AddPathLoader('tools.themes', () => this.Themes(true));
         this._store.AddPathLoader('tools.pipelines', () => this.Pipelines(true));
 
@@ -114,6 +115,18 @@ App.Modules.Tools = class extends Colibri.Modules.Module {
      */
     get Store() {
         return this._store;
+    }
+
+    /**
+     * Window showing details of a finished queue job, created on first use
+     * @type {App.Modules.Tools.JobWindow}
+     * @public
+     */
+    get JobWindow() {
+        if(!this._jobWindow) {
+            this._jobWindow = new App.Modules.Tools.JobWindow('job-window', document.body);
+        }
+        return this._jobWindow;
     }
 
     /**
@@ -410,6 +423,111 @@ App.Modules.Tools = class extends Colibri.Modules.Module {
     }
 
     /**
+     * Queues a snapshot right now
+     * @param {number|null} backupId - Schedule ID whose name template is used, or null for the default name
+     * @returns {Promise} - A promise that resolves with the Comet action of the job
+     * @async
+     * @public
+     */
+    RunBackup(backupId = null) {
+        return new Promise((resolve, reject) => {
+            this.Call('Backup', 'Run', backupId ? {backup: backupId} : {})
+                .then((response) => {
+                    resolve(response.result);
+                })
+                .catch((response) => {
+                    App.Notices.Add(new Colibri.UI.Notice(response.result));
+                    reject(response.result);
+                });
+        });
+    }
+
+    /**
+     * Loads the list of snapshot archives
+     * @param {boolean} returnPromise - Return the request promise instead of writing to the store
+     * @returns {Promise|undefined} - The request promise when returnPromise is true
+     * @async
+     * @public
+     */
+    BackupFiles(returnPromise = false) {
+        this.Requests('Backup.Files')?.Abort()
+        const promise = this.Call('Backup', 'Files', {}, {}, true, 'Backup.Files');
+        if(returnPromise) {
+            return promise;
+        }
+        promise.then((response) => {
+            this._store.Set('tools.backupfiles', response.result);
+        }).catch((response) => {
+            if(response.status > 0) {
+                App.Notices.Add(new Colibri.UI.Notice(response.result));
+            }
+        });
+    }
+
+    /**
+     * Downloads a snapshot archive
+     * @param {string} name - Archive file name
+     * @returns {Promise} - A promise that resolves when the file is downloaded
+     * @async
+     * @public
+     */
+    DownloadBackupFile(name) {
+        return new Promise((resolve, reject) => {
+            this.Call('Backup', 'Download', {name: name, _requestType: 'stream'})
+                .then((response) => {
+                    DownloadFile(response.result.content, response.result.name, response.result.mimetype, true);
+                    resolve();
+                })
+                .catch((response) => {
+                    App.Notices.Add(new Colibri.UI.Notice(response.result));
+                    reject(response.result);
+                });
+        });
+    }
+
+    /**
+     * Deletes a snapshot archive
+     * @param {string} name - Archive file name
+     * @returns {Promise} - A promise that resolves when the archive is deleted
+     * @async
+     * @public
+     */
+    DeleteBackupFile(name) {
+        return new Promise((resolve, reject) => {
+            this.Call('Backup', 'DeleteFile', {name: name})
+                .then((response) => {
+                    const files = (this._store.Query('tools.backupfiles') || []).filter(f => f.name !== name);
+                    this._store.Set('tools.backupfiles', files);
+                    resolve(response.result);
+                })
+                .catch((response) => {
+                    App.Notices.Add(new Colibri.UI.Notice(response.result));
+                    reject(response.result);
+                });
+        });
+    }
+
+    /**
+     * Queues restoring of the system from a snapshot archive
+     * @param {string} name - Archive file name
+     * @returns {Promise} - A promise that resolves with the Comet action of the job
+     * @async
+     * @public
+     */
+    RestoreBackupFile(name) {
+        return new Promise((resolve, reject) => {
+            this.Call('Backup', 'Restore', {name: name})
+                .then((response) => {
+                    resolve(response.result);
+                })
+                .catch((response) => {
+                    App.Notices.Add(new Colibri.UI.Notice(response.result));
+                    reject(response.result);
+                });
+        });
+    }
+
+    /**
      * Fetches the themes data from the server and updates the store
      * @param {boolean} returnPromise - Whether to return the promise or not
      * @returns {Promise|undefined} - Returns a promise if returnPromise is true, otherwise undefined
@@ -633,15 +751,8 @@ App.Modules.Tools = class extends Colibri.Modules.Module {
             this._backuplog.shown = true;
             this._backuplog.Add(args.event.message);
             if(args.event.message.message === '--complete--') {
-                const id = parseInt(args.event.action.replaceAll('backup-', ''));
-                this._store.AsyncQuery('tools.backups').then((backups) => {
-                    backups.forEach(b => {
-                        if(b.id == id) {
-                            b.running = false;
-                        }
-                    });
-                    this._store.Set('tools.backups', backups);
-                });
+                this.BackupFiles();
+                this.Backups();
             }
         } else if(args.event.action == 'pipeline') {
             this.Dispatch('PipelinesChanged', args.event);
