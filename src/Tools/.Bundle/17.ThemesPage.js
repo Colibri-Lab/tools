@@ -324,15 +324,33 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
     }
 
     /**
-     * @param {*} fields
+     * Sets the editor component of the light and dark values according to the variable type.
+     * @param {Object} fields Variable fields schema.
+     * @param {string|Object|null} type Selected variable type, or its select option.
+     * @return {Object} The updated fields schema.
      * @private
      * @ignore
      */
-    _getValueField(fields) {
-        fields.fields.light.component = 'Colibri.UI.Forms.TextArea';
-        fields.fields.dark.component = 'Colibri.UI.Forms.TextArea';
-        fields.fields.light.params.enabled = true;
-        fields.fields.dark.params.enabled = true;
+    _getValueField(fields, type) {
+        const typeValue = (Object.isObject(type) ? type.value : type) ?? null;
+        let component = 'Colibri.UI.Forms.Text';
+        let readonly = false;
+        if (typeValue === 'color') {
+            component = 'Colibri.UI.Forms.Color';
+        }
+        else if (typeValue === 'font-family') {
+            component = 'Colibri.UI.Forms.FontFamily';
+            readonly = true;
+        }
+        else if (typeValue === 'image') {
+            component = 'App.Modules.Manage.UI.File';
+        }
+
+        for (const name of ['light', 'dark']) {
+            fields.fields[name].component = component;
+            fields.fields[name].params.readonly = readonly;
+            fields.fields[name].params.enabled = true;
+        }
         return fields;
     }
 
@@ -359,7 +377,7 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
                         const typeComponent = args?.component;
                         const value = typeComponent?.value;
                         if (value) {
-                            fields = this._getValueField(fields);
+                            fields = this._getValueField(fields, value);
                             Manage.FormWindow.ReCreateForm(fields.fields, values);
                         }
 
@@ -396,7 +414,7 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
             fields.fields.name.params.enabled = false;
             fields.fields.light.params.enabled = false;
             fields.fields.dark.params.enabled = false;
-            fields = this._getValueField(fields);
+            fields = this._getValueField(fields, values?.type);
             Manage.FormWindow.Show('#{tools-themes-windowtitle-editvartitle}', 450, fields, values, '', {
                 type: {
                     event: 'Changed',
@@ -406,7 +424,7 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
                         const typeComponent = args?.component;
                         const value = typeComponent?.value;
                         if (value) {
-                            fields = this._getValueField(fields);
+                            fields = this._getValueField(fields, value);
                             Colibri.Common.Delay(500).then(() => {
                                 Manage.FormWindow.ReCreateForm(fields.fields, values);
                             });
