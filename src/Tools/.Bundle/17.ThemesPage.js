@@ -324,25 +324,78 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
     }
 
     /**
-     * Sets the editor component of the light and dark values according to the variable type.
+     * Name of the service form field that selects between the typed editor and plain text.
+     * It is not a theme variable property and is never saved.
+     * @type {string}
+     * @public
+     * @static
+     */
+    static get VisualFieldName() {
+        return 'visual';
+    }
+
+    /**
+     * Returns whether a variable value refers to another variable with var(...).
+     * @param {*} value Variable value.
+     * @return {boolean}
+     * @private
+     * @ignore
+     */
+    _isVarReference(value) {
+        return typeof value === 'string' && value.indexOf('var(') !== -1;
+    }
+
+    /**
+     * Returns a copy of the variable fields schema with the visual editor checkbox placed after the type field.
+     * @param {Object} storageFields Variable fields schema from the storage.
+     * @return {Object} The variable fields schema for the window.
+     * @private
+     * @ignore
+     */
+    _getVarFields(storageFields) {
+        const fields = Object.cloneRecursive(storageFields);
+        delete fields.fields.value;
+        const ordered = {};
+        Object.forEach(fields.fields, (name, field) => {
+            ordered[name] = field;
+            if (name === 'type') {
+                ordered[App.Modules.Tools.ThemesPage.VisualFieldName] = {
+                    component: 'Colibri.UI.Forms.Checkbox',
+                    placeholder: '#{tools-themes-vars-visual}',
+                    default: true,
+                    params: {
+                        enabled: true,
+                        readonly: false
+                    }
+                };
+            }
+        });
+        fields.fields = ordered;
+        return fields;
+    }
+
+    /**
+     * Sets the editor component of the light and dark values according to the variable type,
+     * or plain text when the visual editor is switched off.
      * @param {Object} fields Variable fields schema.
      * @param {string|Object|null} type Selected variable type, or its select option.
+     * @param {boolean} visual Whether to use the editor that matches the type.
      * @return {Object} The updated fields schema.
      * @private
      * @ignore
      */
-    _getValueField(fields, type) {
+    _getValueField(fields, type, visual = true) {
         const typeValue = (Object.isObject(type) ? type.value : type) ?? null;
         let component = 'Colibri.UI.Forms.Text';
         let readonly = false;
-        if (typeValue === 'color') {
+        if (visual && typeValue === 'color') {
             component = 'Colibri.UI.Forms.Color';
         }
-        else if (typeValue === 'font-family') {
+        else if (visual && typeValue === 'font-family') {
             component = 'Colibri.UI.Forms.FontFamily';
             readonly = true;
         }
-        else if (typeValue === 'image') {
+        else if (visual && typeValue === 'image') {
             component = 'App.Modules.Manage.UI.File';
         }
 
@@ -355,6 +408,48 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
     }
 
     /**
+     * Returns the window field events that rebuild the value editors when the type or the visual flag changes.
+     * @param {Function} getFields Returns the current fields schema.
+     * @param {Function} setFields Stores the updated fields schema.
+     * @param {number} delay Delay before the form is recreated, in milliseconds.
+     * @return {Object} Field events for Manage.FormWindow.
+     * @private
+     * @ignore
+     */
+    _getVarFieldEvents(getFields, setFields, delay = 0) {
+        const handler = (event, args) => {
+            const values = event.sender.root.value;
+            const visual = values[App.Modules.Tools.ThemesPage.VisualFieldName] !== false;
+            if (!values.type) {
+                return;
+            }
+            const fields = this._getValueField(getFields(), values.type, visual);
+            setFields(fields);
+            Colibri.Common.Delay(delay).then(() => {
+                Manage.FormWindow.ReCreateForm(fields.fields, values);
+            });
+        };
+        const events = {
+            type: { event: 'Changed', handler: handler }
+        };
+        events[App.Modules.Tools.ThemesPage.VisualFieldName] = { event: 'Changed', handler: handler };
+        return events;
+    }
+
+    /**
+     * Removes the service fields from the window data before it is saved.
+     * @param {Object} data Window data.
+     * @return {Object} Variable data to save.
+     * @private
+     * @ignore
+     */
+    _getVarSaveData(data) {
+        const result = Object.assign({}, data);
+        delete result[App.Modules.Tools.ThemesPage.VisualFieldName];
+        return result;
+    }
+
+    /**
      * @private
      * @param {Colibri.Events.Event} event event object
      * @param {*} args event arguments
@@ -363,33 +458,21 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
     __addVarButtonClicked(event, args) {
         const theme = this._domainsAndThemes.selected?.tag?.data;
         Manage.Store.AsyncQuery('manage.storages(name=themes,module=tools)').then(storage => {
-            let fields = Object.cloneRecursive(storage.fields.vars);
-            delete fields.fields.value;
+            let fields = this._getVarFields(storage.fields.vars);
             fields.fields.name.params.enabled = true;
             fields.fields.light.params.enabled = false;
             fields.fields.dark.params.enabled = false;
-            Manage.FormWindow.Show('#{tools-themes-windowtitle-addvartitle}', 450, fields, {}, '', {
-                type: {
-                    event: 'Changed',
-                    handler: (event, args) => {
-                        const form = event.sender.root;
-                        const values = form.value;
-                        const typeComponent = args?.component;
-                        const value = typeComponent?.value;
-                        if (value) {
-                            fields = this._getValueField(fields, value);
-                            Manage.FormWindow.ReCreateForm(fields.fields, values);
-                        }
-
-                    }
-                }
-            }, (data) => {
-                Tools.SaveThemeVar(theme.id, data).then(() => {
+            const values = {};
+            values[App.Modules.Tools.ThemesPage.VisualFieldName] = true;
+            Manage.FormWindow.Show('#{tools-themes-windowtitle-addvartitle}', 450, fields, values, '',
+                this._getVarFieldEvents(() => fields, (value) => { fields = value; }),
+                (data) => {
+                    Tools.SaveThemeVar(theme.id, this._getVarSaveData(data)).then(() => {
+                        Manage.FormWindow.Hide();
+                    });
+                }, () => {
                     Manage.FormWindow.Hide();
                 });
-            }, () => {
-                Manage.FormWindow.Hide();
-            });
 
         });
     }
@@ -408,37 +491,21 @@ App.Modules.Tools.ThemesPage = class extends Colibri.UI.Component {
         const theme = this._domainsAndThemes.selected?.tag?.data;
 
         Manage.Store.AsyncQuery('manage.storages(name=themes,module=tools)').then(storage => {
-            let fields = Object.cloneRecursive(storage.fields.vars);
-            delete fields.fields.value;
-            const values = selected.value;
+            let fields = this._getVarFields(storage.fields.vars);
+            const values = Object.cloneRecursive(selected.value);
+            const visual = !this._isVarReference(values?.light) && !this._isVarReference(values?.dark);
+            values[App.Modules.Tools.ThemesPage.VisualFieldName] = visual;
             fields.fields.name.params.enabled = false;
-            fields.fields.light.params.enabled = false;
-            fields.fields.dark.params.enabled = false;
-            fields = this._getValueField(fields, values?.type);
-            Manage.FormWindow.Show('#{tools-themes-windowtitle-editvartitle}', 450, fields, values, '', {
-                type: {
-                    event: 'Changed',
-                    handler: (event, args) => {
-                        const form = event.sender.root;
-                        const values = form.value;
-                        const typeComponent = args?.component;
-                        const value = typeComponent?.value;
-                        if (value) {
-                            fields = this._getValueField(fields, value);
-                            Colibri.Common.Delay(500).then(() => {
-                                Manage.FormWindow.ReCreateForm(fields.fields, values);
-                            });
-                        }
-
-                    }
-                }
-            }, (data) => {
-                Tools.SaveThemeVar(theme.id, data).then(() => {
+            fields = this._getValueField(fields, values?.type, visual);
+            Manage.FormWindow.Show('#{tools-themes-windowtitle-editvartitle}', 450, fields, values, '',
+                this._getVarFieldEvents(() => fields, (value) => { fields = value; }, 500),
+                (data) => {
+                    Tools.SaveThemeVar(theme.id, this._getVarSaveData(data)).then(() => {
+                        Manage.FormWindow.Hide();
+                    });
+                }, () => {
                     Manage.FormWindow.Hide();
                 });
-            }, () => {
-                Manage.FormWindow.Hide();
-            });
 
         });
     }

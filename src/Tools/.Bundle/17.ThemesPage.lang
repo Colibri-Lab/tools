@@ -698,3 +698,16 @@ tools-themes-windowtitle-importtheme-fields-json_data:
   tr: Tema verisi
   zh: 主题数据
   fa: داده‌های قالب
+tools-themes-vars-visual:
+  ru: Визуальный редактор значения
+  en: Visual value editor
+  hy: Արժեքի տեսողական խմբագիր
+  it: Editor visuale del valore
+  es: Editor visual del valor
+  kk: Мәннің визуалды редакторы
+  uz: Qiymatning vizual muharriri
+  cz: Vizuální editor hodnoty
+  de: Visueller Werteditor
+  tr: Görsel değer düzenleyici
+  zh: 可视化值编辑器
+  fa: ویرایشگر بصری مقدار

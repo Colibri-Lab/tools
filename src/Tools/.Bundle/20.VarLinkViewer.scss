@@ -1,0 +1,29 @@
+.app-modules-tools-varlinkviewer {
+    &.app-component-shown {
+        display: inline-flex;
+    }
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    color: var(--color-link);
+    cursor: pointer;
+
+    > [data-object-name="icon"] {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        @include icon-current-color();
+    }
+
+    > [data-object-name="title"] {
+        @include truncate();
+    }
+
+    &:hover {
+        color: var(--color-link-hover);
+
+        > [data-object-name="title"] {
+            text-decoration: underline;
+        }
+    }
+}
