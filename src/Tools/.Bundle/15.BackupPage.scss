@@ -1,24 +1,104 @@
 .app-backup-page-component {
+	height: 100%;
 
-    &.app-component-shown {
-        display: grid;
-    }
-    grid-template-rows: 150px calc(100% - 150px);
+	[data-object-name="split"] {
+		width: 100%;
+		height: 100%;
 
-    [data-object-name="info"] {
-        &.app-component-shown {
-            display: block;
-        }
-        font-size: 12px;
-        padding: 20px 0px 10px;
-    }
+		.app-component-split-left {
+			flex: 0 0 55%;
+			min-width: 420px;
+			padding-right: 20px;
+		}
+		.app-component-split-right {
+			padding-left: 20px;
+		}
+	}
 
-    [data-object-name="progress"] {
-        margin: 10px 0px;
-    }
+	[data-object-name="files-pane"],
+	[data-object-name="schedules-pane"] {
+		&.app-component-shown {
+			display: flex;
+		}
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+	}
 
-    [data-object-name="create-schedule"] {
-        margin-left: 20px;
-    }
+	[data-object-name="head"] {
+		flex: 0 0 auto;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+		padding-bottom: 12px;
 
+		.app-component-button {
+			flex: 0 0 auto;
+			height: 32px;
+			padding: 0 16px;
+			white-space: nowrap;
+		}
+	}
+
+	[data-object-name="titles"] {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		min-width: 0;
+		gap: 4px;
+
+		h2 {
+			margin: 0;
+		}
+	}
+
+	[data-object-name="info"] {
+		&.app-component-shown {
+			display: block;
+		}
+		font-size: var(--font-size-sm, 12px);
+		color: var(--color-text-muted, #6b7280);
+		line-height: 1.4;
+	}
+
+	[data-object-name="files"],
+	[data-object-name="backups"] {
+		flex: 1 1 auto;
+		min-height: 0;
+		font-size: var(--font-size-sm, 13px);
+
+		code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: var(--font-size-xs, 12px);
+			padding: 2px 6px;
+			border-radius: 4px;
+			background: var(--color-surface-alt, rgba(0, 0, 0, 0.05));
+		}
+
+		.-muted {
+			color: var(--color-text-muted, #9ca3af);
+		}
+
+		.-badge {
+			display: inline-block;
+			padding: 2px 8px;
+			border-radius: 10px;
+			font-size: var(--font-size-xs, 12px);
+			font-weight: var(--font-weight-medium, 500);
+			line-height: 18px;
+
+			&.-started {
+				color: #15803d;
+				background: rgba(34, 197, 94, 0.14);
+			}
+			&.-paused {
+				color: #6b7280;
+				background: rgba(107, 114, 128, 0.14);
+			}
+			&.-running {
+				color: #1d4ed8;
+				background: rgba(59, 130, 246, 0.14);
+			}
+		}
+	}
 }

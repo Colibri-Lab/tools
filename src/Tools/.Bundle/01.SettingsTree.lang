@@ -11,3 +11,17 @@ tools-settings-tree-root:
   tr: Site ayarları
   zh: 站点设置
   fa: تنظیمات سایت
+
+tools-settings-tree-general:
+  ru: Общие
+  en: General
+  hy: Ընդհանուր
+  it: Generali
+  es: Generales
+  kk: Жалпы
+  uz: Umumiy
+  cz: Obecné
+  de: Allgemein
+  tr: Genel
+  zh: 通用
+  fa: عمومی

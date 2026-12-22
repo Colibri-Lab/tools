@@ -1,0 +1,58 @@
+<div ComponentName="App.Modules.Tools.JobWindow">
+    <!-- tools-jobwindow -->
+    <component-container>
+        <FieldsViewer name="details" shown="true" showUnsetFields="false">
+            <fields>
+                {
+                    id: {
+                        component: 'Text',
+                        desc: '#{tools-jobwindow-id}'
+                    },
+                    datecreated: {
+                        component: 'DateTime',
+                        desc: '#{tools-jobwindow-datecreated}'
+                    },
+                    queue: {
+                        component: 'Text',
+                        desc: '#{tools-jobwindow-queue}'
+                    },
+                    class: {
+                        component: 'Text',
+                        desc: '#{tools-jobwindow-class}'
+                    },
+                    payload_class: {
+                        component: 'Text',
+                        desc: '#{tools-jobwindow-payload_class}'
+                    },
+                    message: {
+                        component: 'TextArea',
+                        desc: '#{tools-jobwindow-message}'
+                    },
+                    location: {
+                        component: 'Text',
+                        desc: '#{tools-jobwindow-location}'
+                    },
+                    code: {
+                        component: 'Text',
+                        desc: '#{tools-jobwindow-code}'
+                    },
+                    trace: {
+                        component: 'TextArea',
+                        desc: '#{tools-jobwindow-trace}'
+                    },
+                    payload: {
+                        component: 'TextArea',
+                        desc: '#{tools-jobwindow-payload}'
+                    },
+                    result: {
+                        component: 'TextArea',
+                        desc: '#{tools-jobwindow-result}'
+                    }
+                }
+            </fields>
+        </FieldsViewer>
+    </component-container>
+    <component-footer>
+        <SimpleButton name="close" shown="true" value="#{tools-jobwindow-close}" />
+    </component-footer>
+</div>

@@ -6,4 +6,4 @@ then
     CURDIR=`pwd`
 fi
 cd $CURDIR
-cd ../web && /usr/bin/php index.php localhost /modules/tools/backup/cron.json backup=$1 user=$2
+cd ../web && /usr/bin/php index.php localhost /modules/tools/backup/cron.json backup=$1

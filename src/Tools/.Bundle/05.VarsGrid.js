@@ -42,28 +42,19 @@ App.Modules.Tools.VarsGrid = class extends Colibri.UI.Grid {
                 row = this.rows.Add('data' + d.name, {});
             }
 
-            let viewer = null;
-            if((d.type.value || d.type) === 'color') {
-                viewer = Colibri.UI.ColorViewer;
-            }
-            else if((d.type.value || d.type) === 'border') {
-                viewer = Colibri.UI.BorderViewer;
-            }
-            else if((d.type.value || d.type) === 'font-family') {
-                viewer = Colibri.UI.FontFamilyViewer;
-            }
-            else if((d.type.value || d.type) === 'size') {
-                viewer = null;
-            }
-            else if((d.type.value || d.type) === 'image') {
-                viewer = Colibri.UI.ImageViewer;
-            }
-            else if((d.type.value || d.type) === 'shadow') {
-                viewer = Colibri.UI.ShadowViewer;
-            }
+            const type = d.type?.value ?? d.type;
+            const light = d.light ?? d.value ?? '';
+            const dark = d.dark ?? light;
+            const lightViewer = type === 'color' && !String(light).startsWith('var(')
+                ? Colibri.UI.ColorViewer
+                : null;
+            const darkViewer = type === 'color' && !String(dark).startsWith('var(')
+                ? Colibri.UI.ColorViewer
+                : null;
 
-            row.Cell('value').viewer = viewer;
-            row.value = d;
+            row.Cell('light').viewer = lightViewer;
+            row.Cell('dark').viewer = darkViewer;
+            row.value = { ...d, type, light, dark };
 
         });
 

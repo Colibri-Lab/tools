@@ -110,7 +110,10 @@ App.Modules.Tools.SettingsManagerPage = class extends Colibri.UI.Component
                     return true;
                 });
 
-                const node = this._settings.AddNew('UNTITLED', type, {new: true, type: type});
+                const groupKey = this._settings.GroupKey(item);
+                const parentNode = groupKey ? item : null;
+                const title = groupKey ? groupKey + '-' : 'UNTITLED';
+                const node = this._settings.AddNew(title, type, {new: true, type: type}, parentNode);
                 node.editable = true;
                 node.Edit();
 
@@ -141,7 +144,10 @@ App.Modules.Tools.SettingsManagerPage = class extends Colibri.UI.Component
         }
         else {
             // редактируем существующее
-            node.tag.name = value;
+            if(mode != 'save') {
+                return true;
+            }
+            node.tag.name = this._settings.ComposeName(node, value);
             Tools.SaveSetting(node.tag);
 
         }
@@ -157,7 +163,7 @@ App.Modules.Tools.SettingsManagerPage = class extends Colibri.UI.Component
     __settingsSelectionChanged(event, args) {
 
         const selection = this._settings.selected;
-        if(!selection || selection.name === 'root') {
+        if(!selection || !selection.tag) {
             this._form.fields = {};
             this._form.value = {};
             return false;
@@ -263,7 +269,7 @@ App.Modules.Tools.SettingsManagerPage = class extends Colibri.UI.Component
     __saveClicked(event, args) {
 
         const selection = this._settings.selected;
-        if(!selection || selection.name === 'root') {
+        if(!selection || !selection.tag) {
             this._form.fields = {};
             this._form.value = {};
             return false;

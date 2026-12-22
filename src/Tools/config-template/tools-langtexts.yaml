@@ -11,6 +11,19 @@ tools-settings-tree-root:
   cz: Nastavení stránek
   tr: Site ayarları
   zh: 网站设置
+tools-settings-tree-general:
+  ru: Общие
+  en: General
+  hy: Ընդհանուր
+  it: Generali
+  es: Generales
+  kk: Жалпы
+  uz: Umumiy
+  cz: Obecné
+  de: Allgemein
+  tr: Genel
+  zh: 通用
+  fa: عمومی
 tools-settings-settings-title:
   ru: Настройки
   en: Settings

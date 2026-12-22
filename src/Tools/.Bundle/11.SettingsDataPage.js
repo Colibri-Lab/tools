@@ -35,7 +35,7 @@ App.Modules.Tools.SettingsDataPage = class extends Colibri.UI.Component
     __settingsSelectionChanged(event, args) {
 
         const selection = this._settings.selected;
-        if(!selection || selection.name === 'root') {
+        if(!selection || !selection.tag) {
             this._form.fields = {};
             this._form.value = {};
             return false;
@@ -135,7 +135,7 @@ App.Modules.Tools.SettingsDataPage = class extends Colibri.UI.Component
     __saveClicked(event, args) {
 
         const selection = this._settings.selected;
-        if(!selection || selection.name === 'root') {
+        if(!selection || !selection.tag) {
             this._form.fields = {};
             this._form.value = {};
             return false;

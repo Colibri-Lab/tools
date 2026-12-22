@@ -121,8 +121,11 @@ class Themes extends BaseModelDataTable
     }
 
     /**
-     * Returns the current theme
+     * Returns the selected theme of the domain, or its current theme when none is selected
+     * or the selected theme does not exist
      * @param string $domain The domain to get the current theme for
+     * @param string|null $selectedTheme Name of the theme to load instead of the current one
+     * @param bool $useCookie Whether the "theme" cookie overrides the selected theme name
      * @return Theme|null
      * @public
      * @static
@@ -132,7 +135,17 @@ class Themes extends BaseModelDataTable
         if ($useCookie) {
             $selectedTheme = App::$request->cookie->{'theme'} ?? $selectedTheme;
         }
-        $table = self::LoadByFilter(1, 1, '{domain}=[[domain:string]]' . (!$selectedTheme ? ' and {current}=1' : ' and {name}=\'' . $selectedTheme . '\''), null, ['domain' => $domain], false);
+        $filter = '{domain}=[[domain:string]]';
+        $params = ['domain' => $domain];
+        if ($selectedTheme) {
+            $table = self::LoadByFilter(1, 1, $filter . ' and {name}=[[name:string]]', null, $params + ['name' => $selectedTheme], false);
+            if ($table && $table->Count() > 0) {
+                return $table->First();
+            }
+            // The selected theme may no longer exist (for example, light and dark themes were merged
+            // into one theme with dark values): fall back to the current theme of the domain.
+        }
+        $table = self::LoadByFilter(1, 1, $filter . ' and {current}=1', null, $params, false);
         return $table && $table->Count() > 0 ? $table->First() : null;
     }
 
@@ -174,15 +187,42 @@ class Themes extends BaseModelDataTable
     }
 
     /**
-     * Data migration for the themes storage, can be used to update or transform data as needed
+     * Migrates legacy theme variables and adds newly registered defaults.
+     *
      * @param Logger|null $logger Logger for logging
-     * @return bool
+     * @return bool Whether all themes were migrated successfully.
      * @public
      * @static
      */
     public static function DataMigrate(? Logger $logger = null): bool
     {
-        // миграция данных
+        $themes = self::LoadAll();
+        if ($themes === null) {
+            $logger?->error('Unable to load themes for theme variable migration.');
+            return false;
+        }
+
+        foreach ($themes as $theme) {
+            $changed = $theme->MigrateLegacyVars();
+            $added = $theme->AddMissingVars();
+            if (!$changed && $added === 0) {
+                continue;
+            }
+
+            $result = $theme->Save(true);
+            if ($result !== true) {
+                $error = is_object($result) && isset($result->error)
+                    ? (string) $result->error
+                    : 'Save returned an unsuccessful result.';
+                $logger?->error(sprintf(
+                    'Unable to migrate variables for theme "%s": %s',
+                    $theme->name,
+                    $error
+                ));
+                return false;
+            }
+        }
+
         return true;
     }
 

@@ -24,15 +24,11 @@
             }
         }
         .app-component-split-left {
-            flex: 0 0 20%;
+            flex: 0 0 30%;
+            min-width: 320px;
         }
         .app-component-split-right {
             padding-left: 20px;
-        }
-        .app-component-split-handler {
-            flex: 0 0 7px;
-            width: 7px;
-            background: #f1f1f1;
         }
         .app-ui-tree-component {
             padding-top: 0px;

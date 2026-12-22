@@ -34,6 +34,27 @@ use CometApiClient\Client as CometClient;
 class Module extends BaseModule
 {
 
+    /**
+     * Cached Comet API client
+     * @var CometClient|null
+     * @private
+     * @ignore
+     */
+    private ?CometClient $_cometClient = null;
+
+    /**
+     * Returns the Comet API client configured by the application comet settings
+     * @return CometClient
+     * @public
+     */
+    public function GetCometClient(): CometClient
+    {
+        if (!$this->_cometClient) {
+            $config = App::$config->Query('comet')->AsObject();
+            $this->_cometClient = new CometClient($config->host, $config->port);
+        }
+        return $this->_cometClient;
+    }
 
     /**
      * Initializes a module

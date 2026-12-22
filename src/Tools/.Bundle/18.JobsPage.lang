@@ -141,3 +141,16 @@ tools-jobs-active-jobs-parallel:
   tr: Paralel mi
   zh: 是否并行
   fa: موازی است
+tools-jobs-dblclick-hint:
+  ru: 'Двойной клик по строке открывает подробности'
+  en: 'Double-click a row to see details'
+  hy: 'Կրկնակի սեղմեք տողի վրա՝ մանրամասները տեսնելու համար'
+  it: 'Fai doppio clic su una riga per i dettagli'
+  es: 'Haga doble clic en una fila para ver los detalles'
+  kk: 'Толығырақ көру үшін жолды екі рет басыңыз'
+  uz: 'Tafsilotlar uchun qatorni ikki marta bosing'
+  cz: 'Dvojklikem na řádek zobrazíte podrobnosti'
+  de: 'Doppelklick auf eine Zeile zeigt Details'
+  tr: 'Ayrıntılar için satıra çift tıklayın'
+  zh: '双击行查看详情'
+  fa: 'برای دیدن جزئیات روی ردیف دوبار کلیک کنید'

@@ -1,0 +1,169 @@
+tools-jobwindow-title:
+  ru: Задание
+  en: Job
+  hy: Առաջադրանք
+  it: Job
+  es: Tarea
+  kk: Тапсырма
+  uz: Vazifa
+  cz: Úloha
+  de: Job
+  tr: Görev
+  zh: 任务
+  fa: وظیفه
+tools-jobwindow-id:
+  ru: ID
+  en: ID
+  hy: ID
+  it: ID
+  es: ID
+  kk: ID
+  uz: ID
+  cz: ID
+  de: ID
+  tr: ID
+  zh: ID
+  fa: شناسه
+tools-jobwindow-datecreated:
+  ru: Дата создания
+  en: Created
+  hy: Ստեղծման ամսաթիվ
+  it: Data di creazione
+  es: Fecha de creación
+  kk: Құрылған күні
+  uz: Yaratilgan sana
+  cz: Datum vytvoření
+  de: Erstellt
+  tr: Oluşturulma tarihi
+  zh: 创建时间
+  fa: تاریخ ایجاد
+tools-jobwindow-queue:
+  ru: Очередь
+  en: Queue
+  hy: Հերթ
+  it: Coda
+  es: Cola
+  kk: Кезек
+  uz: Navbat
+  cz: Fronta
+  de: Warteschlange
+  tr: Kuyruk
+  zh: 队列
+  fa: صف
+tools-jobwindow-class:
+  ru: Класс задания
+  en: Job class
+  hy: Առաջադրանքի դաս
+  it: Classe del job
+  es: Clase de la tarea
+  kk: Тапсырма класы
+  uz: Vazifa klassi
+  cz: Třída úlohy
+  de: Job-Klasse
+  tr: Görev sınıfı
+  zh: 任务类
+  fa: کلاس وظیفه
+tools-jobwindow-payload_class:
+  ru: Класс данных
+  en: Payload class
+  hy: Տվյալների դաս
+  it: Classe del payload
+  es: Clase de datos
+  kk: Деректер класы
+  uz: Maʼlumotlar klassi
+  cz: Třída dat
+  de: Payload-Klasse
+  tr: Veri sınıfı
+  zh: 数据类
+  fa: کلاس داده
+tools-jobwindow-message:
+  ru: Сообщение об ошибке
+  en: Error message
+  hy: Սխալի հաղորդագրություն
+  it: Messaggio di errore
+  es: Mensaje de error
+  kk: Қате туралы хабар
+  uz: Xato xabari
+  cz: Chybová zpráva
+  de: Fehlermeldung
+  tr: Hata mesajı
+  zh: 错误信息
+  fa: پیام خطا
+tools-jobwindow-location:
+  ru: Место ошибки
+  en: Error location
+  hy: Սխալի տեղը
+  it: Posizione dell'errore
+  es: Ubicación del error
+  kk: Қате орны
+  uz: Xato joyi
+  cz: Místo chyby
+  de: Fehlerort
+  tr: Hata konumu
+  zh: 错误位置
+  fa: محل خطا
+tools-jobwindow-code:
+  ru: Код ошибки
+  en: Error code
+  hy: Սխալի կոդ
+  it: Codice di errore
+  es: Código de error
+  kk: Қате коды
+  uz: Xato kodi
+  cz: Kód chyby
+  de: Fehlercode
+  tr: Hata kodu
+  zh: 错误代码
+  fa: کد خطا
+tools-jobwindow-trace:
+  ru: Стек вызовов
+  en: Stack trace
+  hy: Կանչերի ստեկ
+  it: Stack trace
+  es: Traza de pila
+  kk: Шақырулар стегі
+  uz: Chaqiruvlar steki
+  cz: Zásobník volání
+  de: Stacktrace
+  tr: Çağrı yığını
+  zh: 调用栈
+  fa: پشته فراخوانی
+tools-jobwindow-payload:
+  ru: Данные задания
+  en: Payload
+  hy: Առաջադրանքի տվյալներ
+  it: Payload
+  es: Datos de la tarea
+  kk: Тапсырма деректері
+  uz: Vazifa maʼlumotlari
+  cz: Data úlohy
+  de: Payload
+  tr: Görev verisi
+  zh: 任务数据
+  fa: داده‌های وظیفه
+tools-jobwindow-result:
+  ru: Результат
+  en: Result
+  hy: Արդյունք
+  it: Risultato
+  es: Resultado
+  kk: Нәтиже
+  uz: Natija
+  cz: Výsledek
+  de: Ergebnis
+  tr: Sonuç
+  zh: 结果
+  fa: نتیجه
+tools-jobwindow-close:
+  ru: Закрыть
+  en: Close
+  hy: Փակել
+  it: Chiudi
+  es: Cerrar
+  kk: Жабу
+  uz: Yopish
+  cz: Zavřít
+  de: Schließen
+  tr: Kapat
+  zh: 关闭
+  fa: بستن

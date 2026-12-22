@@ -765,7 +765,7 @@ backups:
       params:
         required: false
         enabled: true
-        readonly: true
+        readonly: false
         visual: false
         code: ""
         list: true
@@ -1431,13 +1431,13 @@ backups:
         kk: Файл атауының үлгісі
         uz: Fayl nomi shabloni
       note:
-        ru: Введите шаблон названия файла, например backup_{date}_{index}.backup
-        en: Enter a template for the file name, for example backup_{date}_{index}.backup
-        hy: Մուտքագրեք ֆայլի անունը Կաղապար, օրինակ backup_ {date}_{index}.backup
-        it: Inserisci un modello per il nome del file, ad esempio backup_{date}_{index}.backup
-        es: Ingrese una plantilla para el nombre del archivo, por ejemplo backup_{date}_{index}.backup
-        kk: Файл атауы үлгісін енгізіңіз, мисалы backup_{date}_{index}.backup
-        uz: Fayl nomi shablonini kiriting, masalan backup_{date}_{index}.backup
+        ru: Введите шаблон названия файла, например backup_[[date]]_[[index]].backup
+        en: Enter a template for the file name, for example backup_[[date]]_[[index]].backup
+        hy: Մուտքագրեք ֆայլի անունը Կաղապար, օրինակ backup_[[date]]_[[index]].backup
+        it: Inserisci un modello per il nome del file, ad esempio backup_[[date]]_[[index]].backup
+        es: Ingrese una plantilla para el nombre del archivo, por ejemplo backup_[[date]]_[[index]].backup
+        kk: Файл атауы үлгісін енгізіңіз, мисалы backup_[[date]]_[[index]].backup
+        uz: Fayl nomi shablonini kiriting, masalan backup_[[date]]_[[index]].backup
       type: varchar
       length: "255"
       component: Colibri.UI.Forms.Text
@@ -1647,6 +1647,37 @@ themes:
             vertical: false
             viewer: ~
             mask: ""
+        group:
+          desc:
+            ru: Группа переменной
+            en: Variable group
+            hy: Փոփոխականի խումբ
+            it: Gruppo della variabile
+            es: Grupo de variable
+            kk: Айнымалы тобы
+            uz: O'zgaruvchi guruhi
+            cz: Skupina proměnné
+            de: Variablengruppe
+            tr: Değişken grubu
+            zh: 变量组
+            fa: گروه متغیر
+          type: varchar
+          length: "255"
+          component: Colibri.UI.Forms.Text
+          class: string
+          default: custom
+          attrs: []
+          params:
+            required: false
+            enabled: true
+            readonly: false
+            visual: false
+            code: ""
+            list: false
+            greed: ""
+            vertical: false
+            viewer: ~
+            mask: ""
         type:
           desc:
             ru: Тип переменной
@@ -1744,6 +1775,64 @@ themes:
               kk: Мағына
               uz: Qiymat
             type: text
+        light:
+          desc:
+            ru: Значение для светлой темы
+            en: Light theme value
+            hy: Բաց թեմայի արժեք
+            it: Valore del tema chiaro
+            es: Valor del tema claro
+            kk: Ашық тақырып мәні
+            uz: Yorug' mavzu qiymati
+            cz: Hodnota světlého motivu
+            de: Wert des hellen Themes
+            tr: Açık tema değeri
+            zh: 亮色主题值
+            fa: مقدار قالب روشن
+          type: longtext
+          component: Colibri.UI.Forms.TextArea
+          class: string
+          attrs: []
+          params:
+            required: false
+            enabled: true
+            readonly: false
+            visual: false
+            code: ""
+            list: false
+            greed: ""
+            vertical: false
+            viewer: ~
+            mask: ""
+        dark:
+          desc:
+            ru: Значение для тёмной темы
+            en: Dark theme value
+            hy: Մուգ թեմայի արժեք
+            it: Valore del tema scuro
+            es: Valor del tema oscuro
+            kk: Қараңғы тақырып мәні
+            uz: Qorong'i mavzu qiymati
+            cz: Hodnota tmavého motivu
+            de: Wert des dunklen Themes
+            tr: Koyu tema değeri
+            zh: 暗色主题值
+            fa: مقدار قالب تاریک
+          type: longtext
+          component: Colibri.UI.Forms.TextArea
+          class: string
+          attrs: []
+          params:
+            required: false
+            enabled: true
+            readonly: false
+            visual: false
+            code: ""
+            list: false
+            greed: ""
+            vertical: false
+            viewer: ~
+            mask: ""
         value:
           desc:
             ru: Значение
@@ -1753,9 +1842,8 @@ themes:
             es: Valor
             kk: Мағына
             uz: Qiymat
-          type: varchar
-          length: "255"
-          component: Colibri.UI.Forms.Text
+          type: longtext
+          component: Colibri.UI.Forms.TextArea
           class: string
           attrs: []
           params:

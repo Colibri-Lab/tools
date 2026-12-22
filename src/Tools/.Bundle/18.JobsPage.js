@@ -27,6 +27,9 @@ App.Modules.Tools.JobsPage = class extends Colibri.UI.Component
         this._splitVrBottomSplitHrLeftSuccessedPipelines.rows.title = '';
         this._splitVrBottomSplitHrRightErrorPipelines.rows.title = '';
 
+        this._splitVrBottomSplitHrLeftSuccessedPipelines.AddHandler('RowDoubleClicked', this.__pipelineRowDoubleClicked, false, this);
+        this._splitVrBottomSplitHrRightErrorPipelines.AddHandler('RowDoubleClicked', this.__pipelineRowDoubleClicked, false, this);
+
         // Tools.AddHandler('PipelinesChanged', (event, args) => this.__pipelinesChanged(event, args));
         this.AddHandler('Shown', this.__thisShown);
         this.AddHandler('Hidden', this.__thisHidden);
@@ -57,6 +60,22 @@ App.Modules.Tools.JobsPage = class extends Colibri.UI.Component
     }
 
     
+    /**
+     * Opens the job details window for a double-clicked successful or failed job
+     * @private
+     * @param {Colibri.Events.Event} event event object
+     * @param {*} args event arguments
+     * @ignore
+     */
+    __pipelineRowDoubleClicked(event, args) {
+        const job = args?.item?.value;
+        if(!job) {
+            return;
+        }
+        Tools.JobWindow.value = job;
+        Tools.JobWindow.Show();
+    }
+
     /**
      * Render bounded to component data
      * @protected

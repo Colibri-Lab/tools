@@ -18,35 +18,37 @@ App.Modules.Tools.BackupsGrid = class extends Colibri.UI.Grid {
     } 
 
     /**
-     * Render bounded to component data
+     * Synchronizes the schedule rows with the store data by key
      * @protected
-     * @param {*} data 
-     * @param {String} path 
-     * @private
+     * @param {Array|null} data Schedules list
+     * @param {String} path Store path
      */
     __renderBoundedValues(data, path) {
 
-        if(!data) {
+        if(!Array.isArray(data)) {
             return;
         }
-        else if(Object.isObject(data)) {
-            return;
-        }
-        
-        this.ClearAllRows();
+
         this.rows.title = '';
-        
+
+        if(data.length === 0) {
+            this.ClearAllRows(false);
+            return;
+        }
+
         let found = [];
         data.forEach((d) => {
-            found.push('data' + d.id);
-            let row = this.FindRow('data' + d.id);
+            const key = 'data' + d.id;
+            found.push(key);
+            let row = this.FindRow(key);
             if(!row) {
-                this.rows.Add('data' + d.id, d);
+                this.rows.Add(key, d);
             }
-            else {
+            else if(JSON.stringify(row.value) !== JSON.stringify(d)) {
                 row.value = d;
             }
         });
+        this.DeleteAllExcept(found);
     }
 
 }
